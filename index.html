@@ -120,6 +120,28 @@
       animation: fadeSlideUp 0.3s ease forwards;
     }
   </style>
+<style>
+.x-wrap{max-width:64rem;margin:0 auto;padding:1rem;display:grid;gap:1.5rem}
+.x{background:#fff;border:1px solid #E7DCCE;border-radius:1.25rem;padding:1.25rem;scroll-margin-top:6rem}
+.x h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:.75rem}
+.x p{color:#6E5F56;font-size:.9rem}
+.x-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.75rem;align-items:end;margin-top:.75rem}
+.x label{display:grid;gap:.25rem;font-size:.8rem;color:#5A4B42}
+.x select,.x input[type=date],.x input[type=tel],.x input:not([type]){border:1px solid #DFD2C0;border-radius:.75rem;padding:.6rem;background:#fff;width:100%}
+.x-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.75rem}
+.x-btn{background:#C88A4B;color:#fff;border-radius:.75rem;padding:.65rem 1rem;font-weight:600;font-size:.85rem}
+.x-btn:disabled{opacity:.5}
+.x-light{background:#F3ECE2;color:#1C1613;margin-top:.5rem}
+.x-hall{position:relative;height:18rem;background:#FAF6F0;border:2px dashed #DFD2C0;border-radius:1rem;margin-top:.75rem}
+.x-table{position:absolute;width:3.6rem;height:3.6rem;border-radius:50%;background:#EFE7DC;font-size:.75rem;font-weight:600;line-height:1.1}
+.x-table[aria-pressed=true]{background:#1C1613;color:#fff}
+.x-mark{position:absolute;font-size:.7rem;color:#8E7B6D;text-transform:uppercase}
+.x-jump{display:flex;gap:.5rem;overflow-x:auto;padding:.75rem 1rem;font-size:.85rem;white-space:nowrap}
+.x-jump a{background:#1C1613;color:#FAF6F0;border-radius:999px;padding:.45rem .9rem}
+#map{height:16rem;margin-top:.5rem;border-radius:.75rem}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <div style="background:#1C1613;color:#FAF6F0;text-align:center;font-size:12px;padding:6px 10px">Демо-проект: название, адрес и цены примерные</div>
@@ -371,6 +393,7 @@
 
   <!-- MAIN CONTENT -->
   <main class="flex-1">
+    <nav class="x-jump"><a href="#builder">Конструктор кофе</a><a href="#combo">Комбо и сертификаты</a><a href="#table">Забронировать стол</a></nav>
 
     <!-- HERO SECTION (with Interactive 3D Three.js Scene) -->
     <section id="view-home" class="relative bg-[#1C1613] text-[#FAF6F0] overflow-hidden">
@@ -594,6 +617,32 @@
         </div>
       </div>
     </section>
+
+    <div class="x-wrap">
+    <section class="x" id="builder"><h2>Конструктор кофе</h2>
+      <div class="x-grid">
+        <label>Напиток<select id="bDrink"></select></label>
+        <label>Зерно<select id="bBean"></select></label>
+        <label>Молоко<select id="bMilk"></select></label>
+        <label>Температура<select id="bTemp"><option>Горячий</option><option>Со льдом</option></select></label>
+      </div>
+      <div class="x-row" id="bSyrups"></div>
+      <div class="x-row"><b id="bPrice"></b><button type="button" class="x-btn" id="bAdd">В корзину</button></div>
+    </section>
+    <section class="x" id="combo"><h2>Комбо и подарочные сертификаты</h2>
+      <p>Комбо со скидкой 15%. Сертификат оплачивается при получении.</p>
+      <div class="x-row" id="comboList"></div><div class="x-row" id="certList"></div>
+    </section>
+    <section class="x" id="table"><h2>Бронирование столика</h2>
+      <p>Выберите стол на схеме. Администратор перезвонит и подтвердит, свободен ли он.</p>
+      <div class="x-hall" id="hall"><span class="x-mark" style="left:2%;top:2%">Окна</span><span class="x-mark" style="right:2%;bottom:2%">Вход</span><span class="x-mark" style="left:2%;bottom:2%">Бар</span></div>
+      <form id="tableForm" class="x-grid" novalidate>
+        <label>Дата<input type="date" id="tDate"></label><label>Время<select id="tTime"></select></label>
+        <label>Имя<input id="tName" maxlength="60"></label><label>Телефон<input type="tel" id="tPhone" placeholder="+7 900 000-00-00"></label>
+        <button class="x-btn" type="submit">Забронировать</button>
+      </form>
+    </section>
+    </div>
   </main>
 
   <!-- FOOTER -->
@@ -631,6 +680,8 @@
         <div id="chkAddressGroup">
           <label class="block text-xs font-medium text-[#5A4B42] mb-1" data-i18n="labelAddress">Адрес доставки в Новосибирске</label>
           <input id="chkAddress" type="text" placeholder="ул. Ленина, д. 12, кв. 45" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD2C0] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#C88A4B]" />
+          <button type="button" class="x-btn x-light" id="mapBtn">Выбрать на карте</button>
+          <div id="map" hidden></div>
         </div>
 
         <p class="text-xs text-[#6E5F56]">Оплата при получении: наличными или картой.</p>
@@ -1305,11 +1356,13 @@
 
     function computeTotals() {
       const subtotal = state.cart.reduce((s, c) => s + c.unitPrice * c.qty, 0);
+      const base = state.cart.reduce((s, c) => s + (c.noDiscount ? 0 : c.unitPrice * c.qty), 0);
+      const certs = state.cart.reduce((s, c) => s + (c.cert ? c.unitPrice * c.qty : 0), 0);
       let discount = 0;
-      if (state.promoApplied) discount += Math.round(subtotal * 0.2);
-      if (state.deliveryMode === 'pickup') discount += Math.round(subtotal * 0.05);
+      if (state.promoApplied) discount += Math.round(base * 0.2);
+      if (state.deliveryMode === 'pickup') discount += Math.round(base * 0.05);
       const afterDiscount = Math.max(0, subtotal - discount);
-      const deliveryFee = state.deliveryMode === 'pickup' || subtotal === 0 || subtotal >= 1200 ? 0 : 250;
+      const deliveryFee = state.deliveryMode === 'pickup' || subtotal - certs === 0 || subtotal >= 1200 ? 0 : 250;
       const total = afterDiscount + deliveryFee;
       return { subtotal, discount, deliveryFee, total };
     }
@@ -1328,7 +1381,7 @@
         `;
       } else {
         container.innerHTML = state.cart.map(c => {
-          const item = MENU_ITEMS.find(i => i.id === c.id);
+          const item = MENU_ITEMS.find(i => i.id === c.id) || c.custom;
           if (!item) return '';
           return `
             <div class="flex gap-3 p-3 rounded-2xl bg-white border border-[#E7DCCE] items-center">
@@ -1577,6 +1630,122 @@
     document.getElementById('closeCheckoutBtn').addEventListener('click', closeCheckout);
     document.getElementById('closeSuccessBtn').addEventListener('click', closeCheckout);
 
+    // ===================== КОНСТРУКТОР, КОМБО, БРОНЬ, КАРТА =====================
+    (function () {
+      const $ = id => document.getElementById(id);
+      const WORKER = 'https://cherta-form.asssm1521.workers.dev';
+      const byId = id => MENU_ITEMS.find(i => i.id === id);
+      const pad = n => String(n).padStart(2, '0');
+
+      function addCustom(key, title, option, price, img, extra) {
+        const found = state.cart.find(c => c.key === key);
+        if (found) found.qty += 1;
+        else state.cart.push(Object.assign({ key, id: key, option, unitPrice: price, qty: 1, custom: { img, title: { ru: title, en: title } } }, extra || {}));
+        saveState(); renderCart();
+        showToast('Добавлено: ' + title, 'success');
+      }
+
+      // Конструктор: цены примерные
+      const drinks = [['Эспрессо', 150], ['Американо', 180], ['Капучино', 260], ['Латте', 280], ['Раф', 350]];
+      const beans = [['Бразилия', 0], ['Колумбия', 30], ['Эфиопия', 40]];
+      const milks = [['Коровье', 0], ['Без молока', 0], ['Овсяное', 70], ['Миндальное', 70], ['Кокосовое', 70]];
+      const syrups = ['Ваниль', 'Карамель', 'Фундук', 'Лаванда'];
+      const fill = (sel, list) => list.forEach(([n, p]) => $(sel).add(new Option(n + (p ? (sel === 'bDrink' ? ' ' : ' +') + p + ' ₽' : ''), n)));
+      fill('bDrink', drinks); fill('bBean', beans); fill('bMilk', milks);
+      syrups.forEach(n => {
+        const l = document.createElement('label');
+        l.style.display = 'flex';
+        l.innerHTML = '<input type="checkbox" value="' + n + '"> ' + n + ' +40 ₽';
+        $('bSyrups').appendChild(l);
+      });
+      const price = (list, v) => list.find(x => x[0] === v)[1];
+      const chosen = () => [...document.querySelectorAll('#bSyrups input:checked')].map(i => i.value);
+      const total = () => price(drinks, $('bDrink').value) + price(beans, $('bBean').value) + price(milks, $('bMilk').value) + chosen().length * 40;
+      const update = () => { $('bPrice').textContent = total() + ' ₽'; };
+      $('builder').addEventListener('change', update); update();
+      $('bAdd').addEventListener('click', () => {
+        const option = [$('bBean').value, $('bMilk').value, $('bTemp').value.toLowerCase(), ...chosen()].join(', ');
+        addCustom('b_' + $('bDrink').value + option.replace(/[^а-яё]/gi, ''), $('bDrink').value + ' на заказ', option, total(), (byId('cappuccino') || byId('raf-caramel')).img);
+      });
+
+      // Комбо и сертификаты
+      const button = (box, text, onClick) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'x-btn'; b.textContent = text;
+        b.addEventListener('click', onClick); $(box).appendChild(b);
+      };
+      [['raf-caramel', 'croissant-classic'], ['cappuccino', 'croissant-almond']].forEach(([a, c]) => {
+        const x = byId(a), y = byId(c);
+        if (!x || !y) return;
+        const title = x.title.ru + ' + ' + y.title.ru;
+        const cost = Math.round((x.price + y.price) * 0.85);
+        button('comboList', title + ': ' + cost + ' ₽', () => addCustom('combo_' + a, title, 'комбо −15%', cost, x.img, { noDiscount: true }));
+      });
+      const gift = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>";
+      [500, 1000, 2000].forEach(v => button('certList', 'Сертификат ' + v + ' ₽', () => addCustom('cert_' + v, 'Подарочный сертификат', v + ' ₽', v, gift.replace(/'/g, '%27'), { noDiscount: true, cert: true })));
+
+      // Бронь столика
+      let table = null;
+      [[1, 2, 12, 16], [2, 2, 36, 16], [3, 2, 60, 16], [4, 4, 80, 30], [5, 4, 14, 48], [6, 4, 40, 50], [7, 6, 62, 60], [8, 2, 36, 76]].forEach(([n, seats, x, y]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'x-table'; b.style.left = x + '%'; b.style.top = y + '%';
+        b.innerHTML = '№' + n + '<br>' + seats + ' м.';
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => {
+          table = { n, seats };
+          document.querySelectorAll('.x-table').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+        });
+        $('hall').appendChild(b);
+      });
+      const now = new Date();
+      $('tDate').min = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+      for (let h = 8; h <= 21; h++) $('tTime').add(new Option(pad(h) + ':00'));
+      $('tableForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = $('tName').value.trim(), phone = $('tPhone').value.trim(), date = $('tDate').value, time = $('tTime').value;
+        if (!table || !date || date < $('tDate').min || name.length < 2 || phone.replace(/\D/g, '').length < 10) {
+          return showToast('Выберите стол и дату, укажите имя и телефон', 'error');
+        }
+        if (new Date(date + 'T' + time) < new Date()) return showToast('Это время уже прошло', 'error');
+        const send = e.target.querySelector('button[type=submit]');
+        send.disabled = true;
+        try {
+          const r = await fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, phone, service: 'Бронь стола №' + table.n + ' (' + table.seats + ' места)', date, time }) });
+          if (!r.ok) throw new Error();
+          showToast('Заявка на бронь отправлена, мы перезвоним', 'success');
+          e.target.reset();
+        } catch (err) {
+          showToast('Не удалось отправить. Позвоните: +7 913 722-86-52', 'error');
+        } finally { send.disabled = false; }
+      });
+
+      // Карта: OpenStreetMap, адрес по точке через Nominatim
+      let map, marker, last = 0;
+      $('mapBtn').addEventListener('click', () => {
+        if (!window.L) return showToast('Карта не загрузилась, введите адрес вручную', 'error');
+        $('map').hidden = false;
+        if (!map) {
+          map = L.map('map', { maxBounds: [[54.75, 82.65], [55.25, 83.25]], minZoom: 10 }).setView([55.0302, 82.9204], 12);
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map);
+          map.on('click', async ev => {
+            if (Date.now() - last < 1100) return;
+            last = Date.now();
+            const { lat, lng } = ev.latlng;
+            marker = marker ? marker.setLatLng(ev.latlng) : L.circleMarker(ev.latlng, { radius: 9, color: '#1C1613', fillColor: '#C88A4B', fillOpacity: 1 }).addTo(map);
+            try {
+              const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=ru&lat=' + lat + '&lon=' + lng);
+              const a = (await r.json()).address || {};
+              const text = [a.road, a.house_number].filter(Boolean).join(', ');
+              $('chkAddress').value = text || (lat.toFixed(5) + ', ' + lng.toFixed(5));
+              showToast(a.house_number ? 'Проверьте адрес и добавьте квартиру' : 'Дом не определён, допишите адрес', 'success');
+            } catch (err) { showToast('Не удалось определить адрес, введите вручную', 'error'); }
+          });
+        }
+        setTimeout(() => map.invalidateSize(), 50);
+      });
+    })();
+
     const WORKER_URL = 'https://cherta-form.asssm1521.workers.dev';
     document.getElementById('checkoutForm').addEventListener('submit', async e => {
       e.preventDefault();
@@ -1592,8 +1761,8 @@
       const orderNum = 'NSK-' + Math.floor(1000 + Math.random() * 9000);
       const { total } = computeTotals();
       const lines = state.cart.map(c => {
-        const item = MENU_ITEMS.find(i => i.id === (c.itemId || c.id));
-        return (item ? item.title.ru : (c.id || 'позиция')) + ' ×' + c.qty;
+        const item = MENU_ITEMS.find(i => i.id === c.id) || c.custom;
+        return (item ? item.title.ru : c.id) + (c.option ? ' (' + c.option + ')' : '') + ' ×' + c.qty;
       });
       const comment = [pickup ? 'Самовывоз' : 'Доставка: ' + address, lines.join('; ')].join('. ');
       const button = e.target.querySelector('button[type=submit]');
