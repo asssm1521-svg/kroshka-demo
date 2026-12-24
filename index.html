@@ -184,10 +184,6 @@
       <!-- Center: Desktop Quick Links -->
       <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-[#4A3B32]">
         <button data-nav-view="menu" class="hover:text-[#C88A4B] transition-colors" data-i18n="navMenu">Меню</button>
-        <button data-nav-view="bonus" class="hover:text-[#C88A4B] transition-colors flex items-center gap-1">
-          <span class="w-2 h-2 rounded-full bg-[#C88A4B]"></span>
-          <span data-i18n="navBonus">Бонус −20%</span>
-        </button>
         <button data-nav-view="delivery" class="hover:text-[#C88A4B] transition-colors" data-i18n="navDelivery">Доставка</button>
         <button data-nav-view="contacts" class="hover:text-[#C88A4B] transition-colors" data-i18n="navContacts">Контакты</button>
       </nav>
@@ -234,16 +230,6 @@
           </button>
         </div>
 
-        <!-- User Greeting Card -->
-        <div id="drawerUserBanner" class="mx-4 mt-4 p-3.5 rounded-2xl bg-gradient-to-r from-[#2E221C] to-[#3B2A20] border border-[#C88A4B]/30">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div id="drawerUserName" class="text-sm font-semibold text-white" data-i18n="guestGreeting">Гость</div>
-              <div id="drawerUserPoints" class="text-xs text-[#E5B883]" data-i18n="guestBonusHint">Войдите и получите 300 бонусов</div>
-            </div>
-            <button data-nav-view="auth" class="px-3 py-1.5 rounded-lg bg-[#C88A4B] text-white text-xs font-semibold hover:bg-[#B0763B] transition-colors" data-i18n="btnSignInShort">Вход</button>
-          </div>
-        </div>
 
         <!-- Tabs List -->
         <nav class="p-4 space-y-1.5">
@@ -254,13 +240,6 @@
           <button data-nav-view="menu" class="drawer-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium hover:bg-white/10 transition-colors">
             <i data-lucide="utensils-crossed" class="w-5 h-5 text-[#C88A4B]"></i>
             <span data-i18n="tabMenu">Меню: напитки и круассаны</span>
-          </button>
-          <button data-nav-view="bonus" class="drawer-tab w-full flex items-center justify-between px-4 py-3 rounded-xl text-left text-sm font-medium hover:bg-white/10 transition-colors">
-            <span class="flex items-center gap-3">
-              <i data-lucide="gift" class="w-5 h-5 text-[#C88A4B]"></i>
-              <span data-i18n="tabBonus">Бонус на первый заказ</span>
-            </span>
-            <span class="px-2 py-0.5 rounded-full bg-[#C88A4B] text-[10px] font-bold text-white">−20%</span>
           </button>
           <button data-nav-view="auth" class="drawer-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium hover:bg-white/10 transition-colors">
             <i data-lucide="user-plus" class="w-5 h-5 text-[#C88A4B]"></i>
@@ -345,22 +324,6 @@
           <button id="modePickupBtn" class="py-2 px-3 rounded-lg text-xs font-semibold text-[#5A4B42] hover:text-[#1C1613] transition-all" data-i18n="modePickup">Самовывоз (−5%)</button>
         </div>
 
-        <!-- Promo Code -->
-        <div class="flex gap-2">
-          <input
-            id="promoInput"
-            type="text"
-            placeholder="Промокод FIRST20"
-            class="flex-1 px-3 py-2 text-sm rounded-xl border border-[#DFD2C0] bg-[#FAF6F0] focus:outline-none focus:border-[#C88A4B]"
-          />
-          <button
-            id="applyPromoBtn"
-            class="px-4 py-2 rounded-xl bg-[#2B201B] text-white text-xs font-semibold hover:bg-[#C88A4B] transition-colors"
-            data-i18n="btnApply"
-          >Применить</button>
-        </div>
-        <div id="promoStatusMsg" class="text-xs hidden"></div>
-
         <!-- Totals -->
         <div class="space-y-1.5 text-sm pt-1 border-t border-[#EFE7DC]">
           <div class="flex justify-between text-[#6E5F56]">
@@ -393,7 +356,7 @@
 
   <!-- MAIN CONTENT -->
   <main class="flex-1">
-    <nav class="x-jump"><a href="#builder">Конструктор кофе</a><a href="#combo">Комбо и сертификаты</a><a href="#table">Забронировать стол</a></nav>
+    <nav class="x-jump"><a href="#builder">Конструктор кофе</a><a href="#table">Забронировать стол</a></nav>
 
     <!-- HERO SECTION (with Interactive 3D Three.js Scene) -->
     <section id="view-home" class="relative bg-[#1C1613] text-[#FAF6F0] overflow-hidden">
@@ -415,10 +378,6 @@
             <button data-scroll-to="section-menu" class="px-6 py-3.5 rounded-2xl bg-[#C88A4B] hover:bg-[#B0763B] text-white font-semibold text-sm shadow-xl transition-all active:scale-95 flex items-center gap-2">
               <i data-lucide="coffee" class="w-4 h-4"></i>
               <span data-i18n="btnGoMenu">Смотреть меню</span>
-            </button>
-            <button data-nav-view="bonus" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm transition-all flex items-center gap-2">
-              <i data-lucide="gift" class="w-4 h-4 text-[#E5B883]"></i>
-              <span data-i18n="btnFirstBonus">−20% на 1-й заказ</span>
             </button>
           </div>
           <div class="grid grid-cols-3 gap-4 pt-4 max-w-md border-t border-white/10">
@@ -477,32 +436,6 @@
       <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
     </section>
 
-    <!-- FIRST ORDER BONUS SECTION -->
-    <section id="view-bonus" class="bg-gradient-to-br from-[#2B201B] via-[#1C1613] to-[#2E2218] text-white py-14 sm:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
-        <div class="space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C88A4B]/20 border border-[#C88A4B]/40 text-xs font-semibold text-[#E5B883]">
-            <i data-lucide="gift" class="w-3.5 h-3.5"></i>
-            <span data-i18n="bonusBadge">Приветственный подарок</span>
-          </div>
-          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold leading-tight" data-i18n="bonusTitle">Скидка −20% на ваш первый заказ</h2>
-          <p class="text-sm sm:text-base text-[#D7C6B3]" data-i18n="bonusDesc">
-            Попробуйте наш сибирский карамельный раф и свежий круассан с выгодой. Активируйте промокод одним кликом — он автоматически применится в корзине.
-          </p>
-        </div>
-        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="text-center sm:text-left">
-            <div class="text-xs uppercase tracking-widest text-[#D7C6B3] mb-1" data-i18n="promoLabel">Ваш промокод</div>
-            <div class="font-mono text-3xl font-bold tracking-wider text-[#E5B883]">FIRST20</div>
-          </div>
-          <div class="flex flex-col gap-2 w-full sm:w-auto">
-            <button id="activateBonusBtn" class="relative pulse-ring px-6 py-3 rounded-xl bg-[#C88A4B] hover:bg-[#B0763B] text-white font-semibold text-sm transition-all" data-i18n="btnActivatePromo">Активировать в корзине</button>
-            <button id="copyPromoBtn" class="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-all" data-i18n="btnCopyPromo">Скопировать код</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- DELIVERY & REGISTRATION ROW -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid lg:grid-cols-2 gap-8">
       <!-- Delivery Panel -->
@@ -552,7 +485,7 @@
           </div>
           <div>
             <h3 class="font-serif-display text-2xl font-bold text-[#1C1613]" data-i18n="authTitle">Регистрация и бонусная карта</h3>
-            <p class="text-xs text-[#6E5F56]" data-i18n="authSubtitle">Дарим 300 приветственных баллов сразу после регистрации</p>
+            <p class="text-xs text-[#6E5F56]" data-i18n="authSubtitle">Быстрая регистрация для сохранения заказов и контактов</p>
           </div>
         </div>
 
@@ -571,7 +504,7 @@
               <input id="regPhone" type="tel" required placeholder="+7 (999) 000-00-00" class="w-full px-4 py-2.5 rounded-xl border border-[#DFD2C0] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#C88A4B]" />
             </div>
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-[#1C1613] hover:bg-[#C88A4B] text-white font-semibold text-sm transition-colors" data-i18n="btnRegister">Создать аккаунт и получить 300 баллов</button>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#1C1613] hover:bg-[#C88A4B] text-white font-semibold text-sm transition-colors" data-i18n="btnRegister">Создать аккаунт</button>
         </form>
 
         <div id="registeredCard" class="hidden p-5 rounded-2xl bg-gradient-to-br from-[#1C1613] to-[#3B2820] text-white space-y-2">
@@ -624,14 +557,11 @@
         <label>Напиток<select id="bDrink"></select></label>
         <label>Зерно<select id="bBean"></select></label>
         <label>Молоко<select id="bMilk"></select></label>
+        <label>Объём<select id="bSize"></select></label>
         <label>Температура<select id="bTemp"><option>Горячий</option><option>Со льдом</option></select></label>
       </div>
       <div class="x-row" id="bSyrups"></div>
       <div class="x-row"><b id="bPrice"></b><button type="button" class="x-btn" id="bAdd">В корзину</button></div>
-    </section>
-    <section class="x" id="combo"><h2>Комбо и подарочные сертификаты</h2>
-      <p>Комбо со скидкой 15%. Сертификат оплачивается при получении.</p>
-      <div class="x-row" id="comboList"></div><div class="x-row" id="certList"></div>
     </section>
     <section class="x" id="table"><h2>Бронирование столика</h2>
       <p>Выберите стол на схеме. Администратор перезвонит и подтвердит, свободен ли он.</p>
@@ -824,11 +754,11 @@
         zoneLeftTime: '40–55 минут',
         deliveryNote: 'Самовывоз доступен с адреса Красный проспект, д. 42, корп. 1 со скидкой 5%.',
         authTitle: 'Регистрация и бонусная карта',
-        authSubtitle: 'Дарим 300 приветственных баллов сразу после регистрации',
+        authSubtitle: 'Быстрая регистрация для сохранения заказов и контактов',
         labelName: 'Имя',
         labelEmail: 'Эл. почта',
         labelPhone: 'Телефон',
-        btnRegister: 'Создать аккаунт и получить 300 баллов',
+        btnRegister: 'Создать аккаунт',
         cardMember: 'Карта гостя',
         cardBalance: 'Баланс бонусов:',
         btnLogout: 'Выйти',
@@ -934,11 +864,11 @@
         zoneLeftTime: '40–55 mins',
         deliveryNote: 'Pickup available at 42 Krasny Prospekt, Bldg 1 with 5% off.',
         authTitle: 'Register & Loyalty Card',
-        authSubtitle: 'Get 300 welcome bonus points right after sign-up',
+        authSubtitle: 'Quick sign-up to save your orders and contacts',
         labelName: 'Name',
         labelEmail: 'Email',
         labelPhone: 'Phone',
-        btnRegister: 'Create account & get 300 pts',
+        btnRegister: 'Create account',
         cardMember: 'Member Card',
         cardBalance: 'Bonus balance:',
         btnLogout: 'Sign out',
@@ -1541,27 +1471,12 @@
       }
       renderCart();
     }
-    document.getElementById('applyPromoBtn').addEventListener('click', () => {
-      applyPromo(document.getElementById('promoInput').value);
-    });
-    document.getElementById('activateBonusBtn').addEventListener('click', () => {
-      document.getElementById('promoInput').value = 'FIRST20';
-      applyPromo('FIRST20');
-      openCartDrawer();
-    });
-    document.getElementById('copyPromoBtn').addEventListener('click', () => {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('FIRST20').catch(() => {});
-      } else {
-        const tmp = document.createElement('textarea');
-        tmp.value = 'FIRST20';
-        document.body.appendChild(tmp);
-        tmp.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        tmp.remove();
-      }
-      showToast(state.lang === 'ru' ? 'Код FIRST20 скопирован' : 'FIRST20 copied', 'success');
-    });
+    const _apBtn = document.getElementById('applyPromoBtn');
+    if (_apBtn) _apBtn.addEventListener('click', () => applyPromo(document.getElementById('promoInput').value));
+    const _abBtn = document.getElementById('activateBonusBtn');
+    if (_abBtn) _abBtn.addEventListener('click', () => { const pi = document.getElementById('promoInput'); if (pi) pi.value = 'FIRST20'; applyPromo('FIRST20'); openCartDrawer(); });
+    const _cpBtn = document.getElementById('copyPromoBtn');
+    if (_cpBtn) _cpBtn.addEventListener('click', () => { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('FIRST20').catch(() => {}); showToast(state.lang === 'ru' ? 'Скопировано' : 'Copied', 'success'); });
 
     // ===================== USER REGISTRATION =====================
     function renderUserUI() {
@@ -1574,14 +1489,15 @@
         card.classList.remove('hidden');
         document.getElementById('profileNameDisplay').textContent = state.user.name;
         document.getElementById('profileEmailDisplay').textContent = state.user.email;
-        document.getElementById('profilePointsDisplay').textContent = String(state.user.points);
-        drawerName.textContent = state.user.name;
-        drawerPts.textContent = state.lang === 'ru' ? `Баланс: ${state.user.points} бонусов` : `Balance: ${state.user.points} pts`;
+        const ppd = document.getElementById('profilePointsDisplay');
+        if (ppd) ppd.textContent = String(state.user.points);
+        if (drawerName) drawerName.textContent = state.user.name;
+        if (drawerPts) drawerPts.textContent = '';
       } else {
         form.classList.remove('hidden');
         card.classList.add('hidden');
-        drawerName.textContent = I18N[state.lang].guestGreeting;
-        drawerPts.textContent = I18N[state.lang].guestBonusHint;
+        if (drawerName) drawerName.textContent = I18N[state.lang].guestGreeting;
+        if (drawerPts) drawerPts.textContent = '';
       }
     }
 
@@ -1596,7 +1512,7 @@
       saveState();
       renderUserUI();
       if (window.confetti) confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
-      showToast(state.lang === 'ru' ? 'Добро пожаловать! Начислено 300 бонусов' : 'Welcome! 300 bonus points added', 'success');
+      showToast(state.lang === 'ru' ? 'Добро пожаловать! Аккаунт создан' : 'Welcome! Account created', 'success');
     });
 
     document.getElementById('logoutBtn').addEventListener('click', () => {
@@ -1649,9 +1565,10 @@
       const drinks = [['Эспрессо', 150], ['Американо', 180], ['Капучино', 260], ['Латте', 280], ['Раф', 350]];
       const beans = [['Бразилия', 0], ['Колумбия', 30], ['Эфиопия', 40]];
       const milks = [['Коровье', 0], ['Без молока', 0], ['Овсяное', 70], ['Миндальное', 70], ['Кокосовое', 70]];
+      const sizes = [['250 мл', 0], ['350 мл', 50], ['450 мл', 90]];
       const syrups = ['Ваниль', 'Карамель', 'Фундук', 'Лаванда'];
       const fill = (sel, list) => list.forEach(([n, p]) => $(sel).add(new Option(n + (p ? (sel === 'bDrink' ? ' ' : ' +') + p + ' ₽' : ''), n)));
-      fill('bDrink', drinks); fill('bBean', beans); fill('bMilk', milks);
+      fill('bDrink', drinks); fill('bBean', beans); fill('bMilk', milks); fill('bSize', sizes);
       syrups.forEach(n => {
         const l = document.createElement('label');
         l.style.display = 'flex';
@@ -1660,29 +1577,13 @@
       });
       const price = (list, v) => list.find(x => x[0] === v)[1];
       const chosen = () => [...document.querySelectorAll('#bSyrups input:checked')].map(i => i.value);
-      const total = () => price(drinks, $('bDrink').value) + price(beans, $('bBean').value) + price(milks, $('bMilk').value) + chosen().length * 40;
+      const total = () => price(drinks, $('bDrink').value) + price(beans, $('bBean').value) + price(milks, $('bMilk').value) + price(sizes, $('bSize').value) + chosen().length * 40;
       const update = () => { $('bPrice').textContent = total() + ' ₽'; };
       $('builder').addEventListener('change', update); update();
       $('bAdd').addEventListener('click', () => {
-        const option = [$('bBean').value, $('bMilk').value, $('bTemp').value.toLowerCase(), ...chosen()].join(', ');
-        addCustom('b_' + $('bDrink').value + option.replace(/[^а-яё]/gi, ''), $('bDrink').value + ' на заказ', option, total(), (byId('cappuccino') || byId('raf-caramel')).img);
+        const option = [$('bSize').value, $('bBean').value, $('bMilk').value, $('bTemp').value.toLowerCase(), ...chosen()].join(', ');
+        addCustom('b_' + $('bDrink').value + option.replace(/[^а-яё0-9]/gi, ''), $('bDrink').value + ' на заказ', option, total(), (byId('cappuccino') || byId('raf-caramel')).img);
       });
-
-      // Комбо и сертификаты
-      const button = (box, text, onClick) => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'x-btn'; b.textContent = text;
-        b.addEventListener('click', onClick); $(box).appendChild(b);
-      };
-      [['raf-caramel', 'croissant-classic'], ['cappuccino', 'croissant-almond']].forEach(([a, c]) => {
-        const x = byId(a), y = byId(c);
-        if (!x || !y) return;
-        const title = x.title.ru + ' + ' + y.title.ru;
-        const cost = Math.round((x.price + y.price) * 0.85);
-        button('comboList', title + ': ' + cost + ' ₽', () => addCustom('combo_' + a, title, 'комбо −15%', cost, x.img, { noDiscount: true }));
-      });
-      const gift = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>";
-      [500, 1000, 2000].forEach(v => button('certList', 'Сертификат ' + v + ' ₽', () => addCustom('cert_' + v, 'Подарочный сертификат', v + ' ₽', v, gift.replace(/'/g, '%27'), { noDiscount: true, cert: true })));
 
       // Бронь столика
       let table = null;
@@ -1821,112 +1722,440 @@
       const canvas = document.getElementById('hero3dCanvas');
       if (!canvas || !window.THREE) return;
 
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-      camera.position.set(0, 2.2, 6.2);
-      camera.lookAt(0, 0.4, 0);
+      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+      let camDist = 6.2;
+      camera.position.set(0, 2.7, camDist);
+      camera.lookAt(0, 0.35, 0);
 
-      // Lights
-      scene.add(new THREE.AmbientLight(0xffe8d2, 0.85));
-      const keyLight = new THREE.DirectionalLight(0xffdfb0, 1.35);
-      keyLight.position.set(4, 6, 4);
+      // Procedural Studio Softbox Environment Reflection Map (PMREM)
+      // Makes porcelain glaze and gold brass catch realistic window/lamp highlights
+      try {
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x221712);
+        const box1 = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), new THREE.MeshBasicMaterial({ color: 0xfff0dc }));
+        box1.position.set(4, 6, 4); box1.lookAt(0, 0, 0); envScene.add(box1);
+        const box2 = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshBasicMaterial({ color: 0xe6a85d }));
+        box2.position.set(-6, 4, -3); box2.lookAt(0, 0, 0); envScene.add(box2);
+        const box3 = new THREE.Mesh(new THREE.PlaneGeometry(7, 4), new THREE.MeshBasicMaterial({ color: 0xcfe0ff }));
+        box3.position.set(-4, 5, 5); box3.lookAt(0, 0, 0); envScene.add(box3);
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+        pmrem.dispose();
+      } catch (e) {}
+
+      // Warm Cafe Lighting
+      scene.add(new THREE.HemisphereLight(0xfff1de, 0x362216, 0.65));
+
+      const keyLight = new THREE.DirectionalLight(0xffe5c4, 1.65);
+      keyLight.position.set(4.5, 7.2, 4.4);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 22;
+      keyLight.shadow.camera.left = -4;
+      keyLight.shadow.camera.right = 4;
+      keyLight.shadow.camera.top = 4;
+      keyLight.shadow.camera.bottom = -4;
+      keyLight.shadow.bias = -0.0004;
       scene.add(keyLight);
-      const rimLight = new THREE.DirectionalLight(0xc88a4b, 0.9);
-      rimLight.position.set(-4, 3, -3);
+
+      const fillLight = new THREE.DirectionalLight(0xd4e2f7, 0.42);
+      fillLight.position.set(-5.0, 3.0, 3.2);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(0xdc994a, 1.25);
+      rimLight.position.set(-3.4, 4.0, -4.6);
       scene.add(rimLight);
+
+      // Procedural Textures
+      function makeLatteTexture(mode = 'coffee') {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        const cx = 256, cy = 256;
+
+        const palettes = {
+          coffee: { c0: '#ab723f', c1: '#854e25', c2: '#5c3114', c3: '#3f1e0a', foam: '#fbf4ea', mid: '#804a23' },
+          matcha: { c0: '#8fb463', c1: '#6e9447', c2: '#4d6f30', c3: '#355020', foam: '#f5f8ee', mid: '#5f843b' },
+          choco:  { c0: '#5e3928', c1: '#422416', c2: '#2d160b', c3: '#1e0e06', foam: '#e6c5a3', mid: '#3a1f12' }
+        };
+        const p = palettes[mode] || palettes.coffee;
+
+        const grad = ctx.createRadialGradient(cx - 22, cy - 22, 14, cx, cy, 256);
+        grad.addColorStop(0, p.c0);
+        grad.addColorStop(0.55, p.c1);
+        grad.addColorStop(0.88, p.c2);
+        grad.addColorStop(1, p.c3);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Microfoam fine bubbles
+        for (let i = 0; i < 950; i++) {
+          const rx = Math.random() * 512, ry = Math.random() * 512;
+          ctx.fillStyle = `rgba(255,244,228,${Math.random() * 0.065})`;
+          ctx.beginPath();
+          ctx.arc(rx, ry, Math.random() * 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        function drawHeart(x, y, size, color, alpha = 1) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(size, size);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(0, 0.48);
+          ctx.bezierCurveTo(-0.55, 0.12, -0.82, -0.35, -0.42, -0.68);
+          ctx.bezierCurveTo(-0.15, -0.88, 0, -0.58, 0, -0.38);
+          ctx.bezierCurveTo(0, -0.58, 0.15, -0.88, 0.42, -0.68);
+          ctx.bezierCurveTo(0.82, -0.35, 0.55, 0.12, 0, 0.48);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Layered Rosetta tulip
+        drawHeart(cx, cy + 62, 185, p.foam, 0.92);
+        drawHeart(cx, cy + 36, 146, p.mid, 0.48);
+        drawHeart(cx, cy + 18, 142, p.foam, 0.96);
+        drawHeart(cx, cy - 10, 102, p.mid, 0.45);
+        drawHeart(cx, cy - 26, 98, p.foam, 0.98);
+        drawHeart(cx, cy - 68, 52, '#fffcf7', 1.0);
+
+        // Crema pull-through stem
+        ctx.strokeStyle = p.c2;
+        ctx.lineWidth = 4;
+        ctx.globalAlpha = 0.28;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 112);
+        ctx.quadraticCurveTo(cx + 4, cy + 22, cx, cy + 152);
+        ctx.stroke();
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 4;
+        return tex;
+      }
+
+      function makeCeramicTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#f6efe5';
+        ctx.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 1800; i++) {
+          ctx.fillStyle = `rgba(118, 90, 66, ${Math.random() * 0.11})`;
+          ctx.beginPath();
+          ctx.arc(Math.random() * 512, Math.random() * 512, Math.random() * 1.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function makeWoodTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#4e3322';
+        ctx.fillRect(0, 0, 512, 512);
+        for (let y = 0; y < 512; y += 2) {
+          const wave = Math.sin(y * 0.06) * 8;
+          ctx.fillStyle = `rgba(${55 + Math.floor(Math.random() * 22)}, ${34 + Math.floor(Math.random() * 14)}, ${20 + Math.floor(Math.random() * 10)}, 0.45)`;
+          ctx.fillRect(0, y + wave * 0.15, 512, 2);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function makeSteamTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 256;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(128, 128, 10, 128, 128, 122);
+        g.addColorStop(0, 'rgba(255,249,240,0.38)');
+        g.addColorStop(0.42, 'rgba(255,245,232,0.16)');
+        g.addColorStop(1, 'rgba(255,245,232,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 256, 256);
+        return new THREE.CanvasTexture(c);
+      }
+
+      function makeBeanTexture() {
+        const c = document.createElement('canvas');
+        c.width = 128; c.height = 128;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(54, 48, 8, 64, 64, 68);
+        g.addColorStop(0, '#623a21');
+        g.addColorStop(0.68, '#381f11');
+        g.addColorStop(1, '#201008');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 128, 128);
+        ctx.strokeStyle = '#140a04';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(64, 8);
+        ctx.bezierCurveTo(46, 44, 82, 84, 64, 120);
+        ctx.stroke();
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      const ceramicMat = new THREE.MeshPhysicalMaterial({
+        map: makeCeramicTexture(),
+        color: 0xfcf7ef,
+        roughness: 0.16,
+        metalness: 0.02,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.07,
+        envMapIntensity: 1.15
+      });
+
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xd8a258,
+        roughness: 0.18,
+        metalness: 0.96,
+        envMapIntensity: 1.35
+      });
 
       const group = new THREE.Group();
       scene.add(group);
 
-      // Saucer
-      const ceramicMat = new THREE.MeshStandardMaterial({ color: 0xf4ece2, roughness: 0.28, metalness: 0.05 });
-      const saucer = new THREE.Mesh(new THREE.CylinderGeometry(1.85, 1.25, 0.16, 48), ceramicMat);
-      saucer.position.y = -0.35;
+      // Subtle Walnut Bistro Coaster / Table Disc underneath
+      const coaster = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.45, 2.52, 0.14, 72),
+        new THREE.MeshPhysicalMaterial({
+          map: makeWoodTexture(),
+          roughness: 0.52,
+          clearcoat: 0.25,
+          clearcoatRoughness: 0.4
+        })
+      );
+      coaster.position.y = -0.56;
+      coaster.receiveShadow = true;
+      group.add(coaster);
+
+      const coasterRim = new THREE.Mesh(new THREE.TorusGeometry(2.46, 0.02, 12, 80), goldMat);
+      coasterRim.rotation.x = Math.PI / 2;
+      coasterRim.position.y = -0.49;
+      group.add(coasterRim);
+
+      // 1) Sculpted Porcelain Saucer
+      const saucerPts = [
+        new THREE.Vector2(0.0, -0.44),
+        new THREE.Vector2(0.68, -0.44),
+        new THREE.Vector2(0.76, -0.49),
+        new THREE.Vector2(0.84, -0.49),
+        new THREE.Vector2(0.92, -0.41),
+        new THREE.Vector2(1.42, -0.34),
+        new THREE.Vector2(1.86, -0.18),
+        new THREE.Vector2(1.94, -0.11),
+        new THREE.Vector2(1.89, -0.07),
+        new THREE.Vector2(1.45, -0.22),
+        new THREE.Vector2(0.88, -0.33),
+        new THREE.Vector2(0.72, -0.31),
+        new THREE.Vector2(0.62, -0.36),
+        new THREE.Vector2(0.0, -0.36)
+      ];
+      const saucer = new THREE.Mesh(new THREE.LatheGeometry(saucerPts, 72), ceramicMat);
+      saucer.castShadow = true;
+      saucer.receiveShadow = true;
       group.add(saucer);
 
-      // Cup Body
-      const cupBody = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.78, 1.45, 48), ceramicMat);
-      cupBody.position.y = 0.42;
-      group.add(cupBody);
+      const saucerRim = new THREE.Mesh(new THREE.TorusGeometry(1.915, 0.015, 14, 84), goldMat);
+      saucerRim.rotation.x = Math.PI / 2;
+      saucerRim.position.y = -0.095;
+      group.add(saucerRim);
 
-      // Gold rim accent
-      const goldMat = new THREE.MeshStandardMaterial({ color: 0xc88a4b, roughness: 0.25, metalness: 0.82 });
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(1.045, 0.035, 16, 64), goldMat);
-      rim.rotation.x = Math.PI / 2;
-      rim.position.y = 1.14;
-      group.add(rim);
+      // 2) Sculpted Porcelain Cup
+      const cupPts = [
+        new THREE.Vector2(0.0, -0.35),
+        new THREE.Vector2(0.56, -0.35),
+        new THREE.Vector2(0.62, -0.39),
+        new THREE.Vector2(0.68, -0.39),
+        new THREE.Vector2(0.72, -0.30),
+        new THREE.Vector2(0.86, 0.02),
+        new THREE.Vector2(1.03, 0.42),
+        new THREE.Vector2(1.13, 0.82),
+        new THREE.Vector2(1.16, 1.06),
+        new THREE.Vector2(1.12, 1.13),
+        new THREE.Vector2(1.05, 1.13),
+        new THREE.Vector2(1.01, 1.06),
+        new THREE.Vector2(0.95, 0.72),
+        new THREE.Vector2(0.80, 0.25),
+        new THREE.Vector2(0.56, -0.08),
+        new THREE.Vector2(0.0, -0.14)
+      ];
+      const cup = new THREE.Mesh(new THREE.LatheGeometry(cupPts, 80), ceramicMat);
+      cup.castShadow = true;
+      cup.receiveShadow = true;
+      group.add(cup);
 
-      // Handle
-      const handle = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.095, 16, 36, Math.PI * 1.15), ceramicMat);
-      handle.position.set(0.95, 0.5, 0);
-      handle.rotation.z = -Math.PI * 0.55;
+      const cupRim = new THREE.Mesh(new THREE.TorusGeometry(1.09, 0.02, 16, 84), goldMat);
+      cupRim.rotation.x = Math.PI / 2;
+      cupRim.position.y = 1.128;
+      group.add(cupRim);
+
+      // 3) Ergonomic Curved Handle
+      const handleCurve = new THREE.CubicBezierCurve3(
+        new THREE.Vector3(1.04, 0.86, 0),
+        new THREE.Vector3(1.80, 0.98, 0),
+        new THREE.Vector3(1.68, 0.04, 0),
+        new THREE.Vector3(0.82, 0.08, 0)
+      );
+      const handle = new THREE.Mesh(new THREE.TubeGeometry(handleCurve, 48, 0.095, 22, false), ceramicMat);
+      handle.scale.set(1, 1, 0.72);
+      handle.castShadow = true;
       group.add(handle);
 
-      // Espresso Crema surface
-      const cremaMat = new THREE.MeshStandardMaterial({ color: 0x6b3e22, roughness: 0.35, metalness: 0.05 });
-      const coffeeTop = new THREE.Mesh(new THREE.CircleGeometry(0.98, 48), cremaMat);
-      coffeeTop.rotation.x = -Math.PI / 2;
-      coffeeTop.position.y = 1.11;
-      group.add(coffeeTop);
+      // 4) Velvet Coffee Surface + Switchable Latte Art
+      const coffeeMat = new THREE.MeshPhysicalMaterial({
+        map: makeLatteTexture('coffee'),
+        roughness: 0.30,
+        metalness: 0.02,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.24
+      });
+      const coffeeSurface = new THREE.Mesh(new THREE.CircleGeometry(1.028, 72), coffeeMat);
+      coffeeSurface.rotation.x = -Math.PI / 2;
+      coffeeSurface.position.y = 0.99;
+      group.add(coffeeSurface);
 
-      // Latte art heart ring
-      const foamMat = new THREE.MeshStandardMaterial({ color: 0xf7eee3, roughness: 0.65 });
-      const artOuter = new THREE.Mesh(new THREE.RingGeometry(0.28, 0.42, 32), foamMat);
-      artOuter.rotation.x = -Math.PI / 2;
-      artOuter.position.y = 1.116;
-      group.add(artOuter);
-      const artInner = new THREE.Mesh(new THREE.CircleGeometry(0.16, 24), foamMat);
-      artInner.rotation.x = -Math.PI / 2;
-      artInner.position.set(0, 1.117, 0.05);
-      group.add(artInner);
+      // 5) Brushed Brass Teaspoon
+      const spoonGroup = new THREE.Group();
+      const spoonStem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.036, 1.38, 18), goldMat);
+      spoonStem.rotation.z = Math.PI / 2;
+      spoonStem.scale.set(1, 1, 0.45);
+      spoonGroup.add(spoonStem);
+      const spoonBowl = new THREE.Mesh(new THREE.SphereGeometry(0.185, 26, 18), goldMat);
+      spoonBowl.scale.set(1.38, 0.22, 0.88);
+      spoonBowl.position.set(0.77, -0.015, 0);
+      spoonGroup.add(spoonBowl);
+      spoonGroup.position.set(-0.22, -0.17, 1.34);
+      spoonGroup.rotation.set(0.12, -0.22, -0.06);
+      spoonGroup.castShadow = true;
+      group.add(spoonGroup);
 
-      // Stylized Mini Golden Croissant orbiting saucer
+      // 6) Mini Artisan Croissant resting on the walnut coaster
       const croissantGroup = new THREE.Group();
-      const pastryMat = new THREE.MeshStandardMaterial({ color: 0xc87f32, roughness: 0.55, metalness: 0.05 });
-      for (let i = 0; i < 5; i++) {
-        const seg = new THREE.Mesh(new THREE.SphereGeometry(0.19 - Math.abs(i - 2) * 0.032, 16, 16), pastryMat);
-        const angle = (i - 2) * 0.36;
-        seg.position.set(Math.sin(angle) * 0.62, Math.cos(angle) * 0.12, -Math.cos(angle) * 0.1);
-        seg.scale.set(1.25, 0.85, 0.9);
+      const pastryMat = new THREE.MeshPhysicalMaterial({
+        color: 0xc98234,
+        roughness: 0.58,
+        metalness: 0.02,
+        clearcoat: 0.22,
+        clearcoatRoughness: 0.45
+      });
+      for (let i = 0; i < 7; i++) {
+        const t = (i - 3) / 3;
+        const r = 0.22 * (1 - 0.58 * t * t);
+        const seg = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), pastryMat);
+        const ang = t * 0.85;
+        seg.position.set(Math.sin(ang) * 0.62, r * 0.72, -Math.cos(ang) * 0.26);
+        seg.scale.set(1.18, 0.86, 1.02);
+        seg.rotation.y = -ang;
+        seg.castShadow = true;
         croissantGroup.add(seg);
       }
-      croissantGroup.position.set(1.45, -0.08, 0.95);
-      croissantGroup.rotation.set(0.2, -0.5, 0.1);
+      croissantGroup.position.set(1.55, -0.49, 1.25);
+      croissantGroup.rotation.y = -0.65;
       group.add(croissantGroup);
 
-      // Floating Coffee Beans
-      const beanMat = new THREE.MeshStandardMaterial({ color: 0x3b2214, roughness: 0.45 });
+      // 7) Floating Roasted Coffee Beans
+      const beanTex = makeBeanTexture();
+      const beanMat = new THREE.MeshStandardMaterial({ map: beanTex, roughness: 0.38, metalness: 0.06 });
       const beans = [];
-      for (let i = 0; i < 10; i++) {
-        const bean = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), beanMat);
-        bean.scale.set(0.85, 1.25, 0.65);
-        const a = (i / 10) * Math.PI * 2;
-        const r = 2.0 + (i % 3) * 0.38;
-        bean.userData = { angle: a, radius: r, baseY: 0.2 + (i % 4) * 0.45, speed: 0.28 + (i % 3) * 0.08 };
-        scene.add(bean);
-        beans.push(bean);
+      for (let i = 0; i < 8; i++) {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.11, 22, 18), beanMat);
+        b.scale.set(0.82, 1.25, 0.62);
+        b.userData = { angle: (i / 8) * Math.PI * 2, radius: 2.3 + (i % 3) * 0.3, baseY: 0.35 + (i % 3) * 0.45, speed: 0.20 + (i % 3) * 0.06 };
+        scene.add(b);
+        beans.push(b);
       }
 
-      // Soft Steam Rings
-      const steamRings = [];
-      for (let i = 0; i < 3; i++) {
-        const st = new THREE.Mesh(
-          new THREE.TorusGeometry(0.32 + i * 0.12, 0.035, 12, 32),
-          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22 })
+      // 8) Golden Bokeh Dust Motes in sunlit air
+      const dustGeo = new THREE.BufferGeometry();
+      const dustCount = 48;
+      const dustPos = new Float32Array(dustCount * 3);
+      for (let i = 0; i < dustCount; i++) {
+        dustPos[i * 3] = (Math.random() - 0.5) * 7.5;
+        dustPos[i * 3 + 1] = Math.random() * 4.2 - 0.5;
+        dustPos[i * 3 + 2] = (Math.random() - 0.5) * 6.5;
+      }
+      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+      const dustPoints = new THREE.Points(
+        dustGeo,
+        new THREE.PointsMaterial({ color: 0xffd599, size: 0.065, transparent: true, opacity: 0.45 })
+      );
+      scene.add(dustPoints);
+
+      // 9) Soft Rising Steam Wisps
+      const steamTex = makeSteamTexture();
+      const steamWisps = [];
+      for (let i = 0; i < 10; i++) {
+        const sp = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: steamTex, transparent: true, opacity: 0.0, depthWrite: false })
         );
-        st.rotation.x = Math.PI / 2;
-        st.userData = { phase: i * 2.1 };
-        group.add(st);
-        steamRings.push(st);
+        sp.userData = {
+          phase: (i / 10) * 3.4,
+          offsetX: (Math.random() - 0.5) * 0.5,
+          offsetZ: (Math.random() - 0.5) * 0.5,
+          sway: Math.random() * Math.PI * 2
+        };
+        group.add(sp);
+        steamWisps.push(sp);
+      }
+
+      // Inject sleek drink switcher pills inside the 3D viewport top-left
+      const stage = canvas.parentElement;
+      if (stage && !document.getElementById('drink3DSwitcher')) {
+        const bar = document.createElement('div');
+        bar.id = 'drink3DSwitcher';
+        bar.className = 'absolute top-3 left-3 flex gap-1.5 z-10';
+        const modes = [
+          { id: 'coffee', label: 'Раф' },
+          { id: 'matcha', label: 'Матча' },
+          { id: 'choco', label: 'Шоколад' }
+        ];
+        modes.forEach((m, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = m.label;
+          btn.dataset.drink3d = m.id;
+          btn.className = idx === 0
+            ? 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#C88A4B] text-white shadow transition-all'
+            : 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1C1613]/75 text-[#E6DDD2] border border-white/15 hover:border-[#C88A4B] transition-all';
+          btn.addEventListener('click', () => {
+            coffeeMat.map = makeLatteTexture(m.id);
+            coffeeMat.needsUpdate = true;
+            bar.querySelectorAll('button').forEach(b => {
+              const active = b === btn;
+              b.className = active
+                ? 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#C88A4B] text-white shadow transition-all'
+                : 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1C1613]/75 text-[#E6DDD2] border border-white/15 hover:border-[#C88A4B] transition-all';
+            });
+          });
+          bar.appendChild(btn);
+        });
+        stage.appendChild(bar);
       }
 
       function resize() {
-        const parent = canvas.parentElement;
-        const w = parent.clientWidth;
-        const h = parent.clientHeight;
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
         renderer.setSize(w, h, false);
         camera.aspect = w / Math.max(h, 1);
         camera.updateProjectionMatrix();
@@ -1936,45 +2165,66 @@
 
       let spinning = true;
       let dragging = false;
-      let lastX = 0;
-      let targetRotY = 0;
-      let targetRotX = 0.08;
+      let lastX = 0, lastY = 0;
+      let targetRotY = -0.35;
+      let targetRotX = 0.14;
 
-      canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; });
+      canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
       window.addEventListener('pointerup', () => { dragging = false; });
       window.addEventListener('pointermove', e => {
-        if (dragging) {
-          targetRotY += (e.clientX - lastX) * 0.01;
-          lastX = e.clientX;
-        }
+        if (!dragging) return;
+        targetRotY += (e.clientX - lastX) * 0.009;
+        targetRotX = Math.max(-0.18, Math.min(0.68, targetRotX + (e.clientY - lastY) * 0.006));
+        lastX = e.clientX;
+        lastY = e.clientY;
       });
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        camDist = Math.max(4.4, Math.min(8.4, camDist + e.deltaY * 0.004));
+      }, { passive: false });
 
-      document.getElementById('toggle3DSpinBtn').addEventListener('click', () => {
-        spinning = !spinning;
-        document.getElementById('toggle3DSpinBtn').textContent = spinning ? I18N[state.lang].btnPause3D : I18N[state.lang].btnPlay3D;
-      });
+      const spinBtn = document.getElementById('toggle3DSpinBtn');
+      if (spinBtn) {
+        spinBtn.addEventListener('click', () => {
+          spinning = !spinning;
+          spinBtn.textContent = spinning ? I18N[state.lang].btnPause3D : I18N[state.lang].btnPlay3D;
+        });
+      }
 
       const clock = new THREE.Clock();
       function animate() {
         requestAnimationFrame(animate);
         const t = clock.getElapsedTime();
-        if (spinning && !dragging) targetRotY += 0.005;
+        if (spinning && !dragging) targetRotY += 0.0038;
+
+        camera.position.z += (camDist - camera.position.z) * 0.08;
         group.rotation.y += (targetRotY - group.rotation.y) * 0.08;
-        group.rotation.x += (targetRotX + Math.sin(t * 0.7) * 0.04 - group.rotation.x) * 0.06;
-        group.position.y = Math.sin(t * 1.4) * 0.08;
+        group.rotation.x += (targetRotX + Math.sin(t * 0.65) * 0.022 - group.rotation.x) * 0.06;
+        group.position.y = Math.sin(t * 1.1) * 0.045;
+
+        dustPoints.rotation.y = t * 0.04;
 
         beans.forEach((b, i) => {
           const ang = b.userData.angle + t * b.userData.speed;
-          b.position.set(Math.cos(ang) * b.userData.radius, b.userData.baseY + Math.sin(t * 1.8 + i) * 0.22, Math.sin(ang) * b.userData.radius * 0.65);
-          b.rotation.set(t * 0.7 + i, t * 0.9, i);
+          b.position.set(
+            Math.cos(ang) * b.userData.radius,
+            b.userData.baseY + Math.sin(t * 1.5 + i) * 0.16,
+            Math.sin(ang) * b.userData.radius * 0.62
+          );
+          b.rotation.set(t * 0.5 + i, t * 0.7, i * 0.6);
         });
 
-        steamRings.forEach(st => {
-          const p = (t * 0.65 + st.userData.phase) % 2.4;
-          st.position.y = 1.25 + p * 0.75;
-          const sc = 0.8 + p * 0.45;
-          st.scale.set(sc, sc, sc);
-          st.material.opacity = Math.max(0, 0.24 * (1 - p / 2.4));
+        steamWisps.forEach(sp => {
+          const p = (t * 0.52 + sp.userData.phase) % 3.4;
+          const norm = p / 3.4;
+          sp.position.set(
+            sp.userData.offsetX + Math.sin(t * 1.2 + sp.userData.sway + norm * 3.0) * (0.14 + norm * 0.28),
+            1.15 + norm * 1.75,
+            sp.userData.offsetZ + Math.cos(t * 0.9 + sp.userData.sway) * 0.12
+          );
+          const sc = 0.58 + norm * 1.3;
+          sp.scale.set(sc, sc, 1);
+          sp.material.opacity = Math.sin(norm * Math.PI) * 0.36;
         });
 
         renderer.render(scene, camera);
