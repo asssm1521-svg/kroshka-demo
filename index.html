@@ -119,11 +119,47 @@
       pointer-events: auto;
       animation: fadeSlideUp 0.3s ease forwards;
     }
+
+    .hero-stage {
+      background:
+        radial-gradient(ellipse at 50% 36%, rgba(255, 206, 150, 0.22), transparent 42%),
+        radial-gradient(ellipse at 70% 70%, rgba(79, 111, 71, 0.16), transparent 40%),
+        linear-gradient(180deg, #3c2a22 0%, #1c1411 58%, #100d0b 100%);
+    }
+    .hero-stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse at 50% 42%, transparent 40%, rgba(8, 5, 4, 0.55) 100%);
+    }
+    .hero-stage canvas { position: relative; z-index: 1; }
+    .hero-stage .hero-ui { position: absolute; z-index: 3; }
+    .drink3d-btn, .model3d-btn {
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1;
+      padding: 0.4rem 0.7rem;
+      color: #f3e6d6;
+      background: rgba(28, 22, 19, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .drink3d-btn:hover, .model3d-btn:hover { border-color: #c88a4b; }
+    .drink3d-btn.is-on, .model3d-btn.is-on {
+      background: #c88a4b;
+      border-color: transparent;
+      color: #fff;
+    }
   </style>
 <style>
-.x-wrap{max-width:64rem;margin:0 auto;padding:1rem;display:grid;gap:1.5rem}
-.x{background:#fff;border:1px solid #E7DCCE;border-radius:1.25rem;padding:1.25rem;scroll-margin-top:6rem}
-.x h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:.75rem}
+.x-wrap{max-width:80rem;margin:0 auto;padding:0 1rem 4.5rem;display:grid;gap:1.5rem}
+.x{background:#fff;border:1px solid #E7DCCE;border-radius:1.5rem;padding:1.5rem;scroll-margin-top:6rem;box-shadow:0 18px 40px -28px rgba(43,32,27,.35)}
+.x h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2vw,2rem);font-weight:700;margin-bottom:.35rem;color:#1C1613}
 .x p{color:#6E5F56;font-size:.9rem}
 .x-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.75rem;align-items:end;margin-top:.75rem}
 .x label{display:grid;gap:.25rem;font-size:.8rem;color:#5A4B42}
@@ -132,11 +168,11 @@
 .x-btn{background:#C88A4B;color:#fff;border-radius:.75rem;padding:.65rem 1rem;font-weight:600;font-size:.85rem}
 .x-btn:disabled{opacity:.5}
 .x-light{background:#F3ECE2;color:#1C1613;margin-top:.5rem}
-.x-hall{position:relative;height:18rem;background:#FAF6F0;border:2px dashed #DFD2C0;border-radius:1rem;margin-top:.75rem}
+.x-hall{position:relative;height:20rem;background:linear-gradient(180deg,#f7f1e8,#efe4d4);border:1px solid #E7DCCE;border-radius:1rem;margin-top:.75rem;overflow:hidden}
 .x-table{position:absolute;width:3.6rem;height:3.6rem;border-radius:50%;background:#EFE7DC;font-size:.75rem;font-weight:600;line-height:1.1}
 .x-table[aria-pressed=true]{background:#1C1613;color:#fff}
 .x-mark{position:absolute;font-size:.7rem;color:#8E7B6D;text-transform:uppercase}
-.x-jump{display:flex;gap:.5rem;overflow-x:auto;padding:.75rem 1rem;font-size:.85rem;white-space:nowrap}
+.x-jump{display:flex;gap:.5rem;overflow-x:auto;padding:.85rem 1rem;font-size:.85rem;white-space:nowrap;max-width:80rem;margin:0 auto}
 .x-jump a{background:#1C1613;color:#FAF6F0;border-radius:999px;padding:.45rem .9rem}
 #map{height:16rem;margin-top:.5rem;border-radius:.75rem}
 </style>
@@ -396,14 +432,29 @@
           </div>
         </div>
 
-        <!-- Live Interactive 3D Coffee Cup Scene -->
+        <!-- Interactive 3D café still life -->
         <div class="relative flex flex-col items-center">
-          <div class="w-full h-[320px] sm:h-[420px] rounded-3xl bg-gradient-to-b from-[#2A1E18]/80 to-[#16110E]/80 border border-[#C88A4B]/25 shadow-2xl overflow-hidden relative">
-            <canvas id="hero3dCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
-            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2 rounded-xl bg-[#1C1613]/75 backdrop-blur-md border border-white/10 text-[11px] text-[#D7C6B3]">
+          <div id="heroStage" class="hero-stage w-full h-[420px] sm:h-[560px] rounded-3xl border border-[#C88A4B]/30 shadow-2xl overflow-hidden relative">
+            <canvas id="hero3dCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
+            <div class="hero-ui top-3 left-3 right-3 flex justify-start pointer-events-none">
+              <div id="drink3DSwitcher" class="flex gap-1.5 pointer-events-auto">
+                <button type="button" data-drink3d="coffee" class="drink3d-btn is-on" data-i18n="drinkRaf">Раф</button>
+                <button type="button" data-drink3d="matcha" class="drink3d-btn" data-i18n="drinkMatcha">Матча</button>
+                <button type="button" data-drink3d="choco" class="drink3d-btn" data-i18n="drinkChoco">Шоколад</button>
+              </div>
+            </div>
+            <div id="model3DSwitcher" class="hero-ui bottom-14 left-3 right-3 flex gap-1.5 overflow-x-auto pointer-events-auto">
+              <button type="button" data-model3d="table" class="model3d-btn is-on" data-i18n="modelTable">Весь стол</button>
+              <button type="button" data-model3d="cup" class="model3d-btn" data-i18n="modelCup">Чашка</button>
+              <button type="button" data-model3d="croissant" class="model3d-btn" data-i18n="modelCroissant">Круассан</button>
+              <button type="button" data-model3d="macaron" class="model3d-btn" data-i18n="modelMacaron">Макаруны</button>
+              <button type="button" data-model3d="espresso" class="model3d-btn" data-i18n="modelEspresso">Эспрессо</button>
+              <button type="button" data-model3d="pitcher" class="model3d-btn" data-i18n="modelPitcher">Молочник</button>
+            </div>
+            <div class="hero-ui bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2 rounded-xl bg-[#1C1613]/75 backdrop-blur-md border border-white/10 text-[11px] text-[#D7C6B3]">
               <span class="flex items-center gap-1.5">
                 <i data-lucide="move-3d" class="w-3.5 h-3.5 text-[#E5B883]"></i>
-                <span data-i18n="hint3D">Покрутите 3D-чашку мышью или касанием</span>
+                <span data-i18n="hint3D">Крутите стол, колёсико приближает</span>
               </span>
               <button id="toggle3DSpinBtn" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-[#C88A4B] text-white transition-colors" data-i18n="btnPause3D">Пауза</button>
             </div>
@@ -725,7 +776,16 @@
         statDrinks: 'Фирменных напитков',
         statCroissants: 'Вида круассанов',
         statDelivery: 'Доставка по НСК',
-        hint3D: 'Покрутите 3D-чашку мышью или касанием',
+        hint3D: 'Крутите стол, колёсико приближает',
+        drinkRaf: 'Раф',
+        drinkMatcha: 'Матча',
+        drinkChoco: 'Шоколад',
+        modelTable: 'Весь стол',
+        modelCup: 'Чашка',
+        modelCroissant: 'Круассан',
+        modelMacaron: 'Макаруны',
+        modelEspresso: 'Эспрессо',
+        modelPitcher: 'Молочник',
         btnPause3D: 'Пауза',
         btnPlay3D: 'Вращать',
         menuEyebrow: 'Наш ассортимент',
@@ -835,7 +895,16 @@
         statDrinks: 'Signature drinks',
         statCroissants: 'Croissant styles',
         statDelivery: 'NSK delivery',
-        hint3D: 'Drag to orbit the 3D coffee cup',
+        hint3D: 'Drag to orbit, scroll to zoom',
+        drinkRaf: 'Raf',
+        drinkMatcha: 'Matcha',
+        drinkChoco: 'Chocolate',
+        modelTable: 'Whole table',
+        modelCup: 'Cup',
+        modelCroissant: 'Croissant',
+        modelMacaron: 'Macarons',
+        modelEspresso: 'Espresso',
+        modelPitcher: 'Pitcher',
         btnPause3D: 'Pause',
         btnPlay3D: 'Spin',
         menuEyebrow: 'Our Menu',
@@ -1191,7 +1260,7 @@
               <div class="card-glare"></div>
               <div>
                 <div class="card-3d-img relative aspect-[4/3] overflow-hidden bg-[#EFE7DC]">
-                  <img src="${item.img}" alt="${item.title[state.lang]}" class="w-full h-full object-cover transition-transform duration-500" loading="lazy" />
+                  <img src="${itemImage(item)}" alt="${item.title[state.lang]}" class="w-full h-full object-cover transition-transform duration-500" loading="lazy" />
                   <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#1C1613]/85 backdrop-blur-sm text-[#E5B883] text-[10px] font-semibold uppercase tracking-wider">
                     ${item.badge[state.lang]}
                   </span>
@@ -1315,7 +1384,7 @@
           if (!item) return '';
           return `
             <div class="flex gap-3 p-3 rounded-2xl bg-white border border-[#E7DCCE] items-center">
-              <img src="${item.img}" alt="${item.title[state.lang]}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+              <img src="${itemImage(item)}" alt="${item.title[state.lang]}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
               <div class="flex-1 min-w-0">
                 <div class="text-sm font-semibold text-[#1C1613] truncate">${item.title[state.lang]}</div>
                 <div class="text-[11px] text-[#8E7B6D]">${c.option} • ${c.unitPrice} ₽</div>
@@ -1582,7 +1651,7 @@
       $('builder').addEventListener('change', update); update();
       $('bAdd').addEventListener('click', () => {
         const option = [$('bSize').value, $('bBean').value, $('bMilk').value, $('bTemp').value.toLowerCase(), ...chosen()].join(', ');
-        addCustom('b_' + $('bDrink').value + option.replace(/[^а-яё0-9]/gi, ''), $('bDrink').value + ' на заказ', option, total(), (byId('cappuccino') || byId('raf-caramel')).img);
+        addCustom('b_' + $('bDrink').value + option.replace(/[^а-яё0-9]/gi, ''), $('bDrink').value + ' на заказ', option, total(), foodArt('cappuccino'));
       });
 
       // Бронь столика
