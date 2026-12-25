@@ -1942,7 +1942,24 @@
         $('map').hidden = false;
         if (!map) {
           map = L.map('map', { maxBounds: [[54.75, 82.65], [55.25, 83.25]], minZoom: 10 }).setView([55.0302, 82.9204], 12);
-          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map);
+          // источники карты: если один не грузится, пробуем следующий
+          const sources = [
+            ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '© OpenStreetMap'],
+            ['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', '© OpenStreetMap © CARTO']
+          ];
+          const useSource = n => {
+            let ok = 0, fail = 0;
+            const layer = L.tileLayer(sources[n][0], { attribution: sources[n][1], referrerPolicy: 'strict-origin-when-cross-origin' });
+            layer.on('tileload', () => ok++);
+            layer.on('tileerror', () => {
+              if (++fail !== 4 || ok) return;
+              map.removeLayer(layer);
+              if (sources[n + 1]) useSource(n + 1);
+              else showToast('Карта не загружается. Введите адрес вручную или отключите VPN', 'error');
+            });
+            layer.addTo(map);
+          };
+          useSource(0);
           map.on('click', async ev => {
             if (Date.now() - last < 1100) return;
             last = Date.now();
@@ -1957,7 +1974,7 @@
             } catch (err) { showToast('Не удалось определить адрес, введите вручную', 'error'); }
           });
         }
-        setTimeout(() => map.invalidateSize(), 50);
+        [50, 400].forEach(t => setTimeout(() => map.invalidateSize(), t));
       });
     })();
 
