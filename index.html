@@ -1,10 +1,16 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>КРОШКА &amp; ЗЕРНО — Кофейня-пекарня в Новосибирске</title>
-  <meta name="description" content="Демо-сайт кофейни-пекарни в Новосибирске: меню, заказ с доставкой и самовывоз.">
+  <title>cherta_semera — кофейня в Новосибирске</title>
+  <meta name="description" content="cherta_semera — кофейня-пекарня в Новосибирске: меню, заказ, доставка и маршрут до точки.">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('cafe_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -12,7 +18,7 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-cream: #FAF6F0;
@@ -174,13 +180,78 @@
 .x-mark{position:absolute;font-size:.7rem;color:#8E7B6D;text-transform:uppercase}
 .x-jump{display:flex;gap:.5rem;overflow-x:auto;padding:.85rem 1rem;font-size:.85rem;white-space:nowrap;max-width:80rem;margin:0 auto}
 .x-jump a{background:#1C1613;color:#FAF6F0;border-radius:999px;padding:.45rem .9rem}
-#map{height:16rem;margin-top:.5rem;border-radius:.75rem}
+#map{height:16rem;margin-top:.5rem;border-radius:.75rem;overflow:hidden;border:1px solid #E7DCCE}
+.brand-script{font-family:'Great Vibes',cursive !important;font-weight:400 !important;font-size:1.85rem !important;letter-spacing:.01em;line-height:1;text-transform:none}
+.hs{display:grid;gap:.85rem}
+.hs-frame{position:relative;height:440px;border-radius:1.75rem;overflow:hidden;background:#2a211c;box-shadow:0 30px 70px -36px rgba(0,0,0,.65)}
+.hs-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(3.2rem,7vw,6.4rem);letter-spacing:-.04em;color:rgba(255,248,240,.1);text-transform:uppercase;pointer-events:none;user-select:none;z-index:1}
+.hs-photo{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.hs-chip,.hs-from{position:absolute;z-index:3;top:14px;border-radius:999px;padding:.4rem .7rem;font-size:12px;font-weight:600;background:rgba(20,16,14,.72);color:#fff;backdrop-filter:blur(8px)}
+.hs-chip{left:14px}
+.hs-from{right:14px}
+.hs-caption{position:absolute;z-index:3;left:16px;bottom:16px;color:#fff;font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;text-shadow:0 8px 24px rgba(0,0,0,.45)}
+.hs-arrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:999px;background:rgba(255,255,255,.92);color:#1c1613;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.hs-arrow:hover{background:#fff}
+.hs-prev{left:12px}
+.hs-next{right:12px}
+.hs-card{background:#f7f1ea;color:#1c1613;border-radius:1.5rem;padding:1rem 1.1rem 1rem;display:grid;gap:.55rem}
+.hs-card h3{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;line-height:1.2}
+.hs-top{display:flex;justify-content:space-between;gap:.75rem;align-items:center;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a6a45}
+.hs-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.hs-price{font-size:1.45rem;font-weight:700}
+.hs-dots{display:flex;justify-content:center;gap:.4rem}
+.hs-dots button{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.35)}
+.hs-dots button.is-on{width:18px;background:#E5B883}
+.find-map{height:420px;border-radius:1.25rem;overflow:hidden;border:1px solid #3a2e27;background:#1a1411}
+.find-map iframe,#map iframe{width:100%;height:100%;border:0}
+.route-modes button.is-on{background:#C88A4B;color:#fff;border-color:transparent}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#120f0d;color:#f6efe8}
+html[data-theme="dark"] header.sticky{background:rgba(18,15,13,.92) !important;border-color:#3a2e27 !important}
+html[data-theme="dark"] .text-\[\#1C1613\]{color:#f6efe8 !important}
+html[data-theme="dark"] .text-\[\#6E5F56\],html[data-theme="dark"] .text-\[\#5A4B42\],html[data-theme="dark"] .text-\[\#4A3B32\],html[data-theme="dark"] .text-\[\#8E7B6D\],html[data-theme="dark"] .text-\[\#9C8B7E\]{color:#cbb8a8 !important}
+html[data-theme="dark"] .bg-white{background:#241c18 !important}
+html[data-theme="dark"] .bg-\[\#FAF6F0\]{background:#1a1411 !important}
+html[data-theme="dark"] .bg-\[\#F3ECE2\],html[data-theme="dark"] .bg-\[\#EFE7DC\]{background:#2a221c !important}
+html[data-theme="dark"] .border-\[\#E7DCCE\],html[data-theme="dark"] .border-\[\#DFD2C0\],html[data-theme="dark"] .border-\[\#EFE7DC\]{border-color:#3a2e27 !important}
+html[data-theme="dark"] #view-contacts{background:#100e0c !important;border-color:#3a2e27 !important}
+html[data-theme="dark"] .x{background:#241c18;border-color:#3a2e27;color:#f6efe8}
+html[data-theme="dark"] .x h2{color:#f6efe8}
+html[data-theme="dark"] .x p,html[data-theme="dark"] .x label{color:#cbb8a8}
+html[data-theme="dark"] .x select,html[data-theme="dark"] .x input{background:#1a1411;color:#f6efe8;border-color:#3a2e27}
+html[data-theme="dark"] .x-hall{background:linear-gradient(180deg,#2a221c,#1a1411);border-color:#3a2e27}
+html[data-theme="dark"] .x-table{background:#3a2e27;color:#f6efe8}
+html[data-theme="dark"] .x-light{background:#2a221c;color:#f6efe8}
+html[data-theme="dark"] input,html[data-theme="dark"] select{background:#1a1411;color:#f6efe8}
+html[data-theme="dark"] #checkoutModal .bg-white,html[data-theme="dark"] #cookieModal .bg-white{background:#241c18 !important}
+html[data-theme="light"] #view-home{background:#faf6f0 !important;color:#231b17 !important}
+html[data-theme="light"] #view-home .text-\[\#D7C6B3\],html[data-theme="light"] #view-home .text-\[\#B8A593\]{color:#5c4d43 !important}
+html[data-theme="light"] .hs-dots button{background:rgba(28,22,19,.25)}
+html[data-theme="light"] .find-map{border-color:#E7DCCE;background:#efe7dc}
+html[data-theme="dark"] #themeToggle,html[data-theme="dark"] #snowToggle{color:#1c1613 !important;background:#efe7dc !important}
+.find-map{position:relative}
+.map-hit{position:absolute;inset:0;z-index:2}
+.x-table.is-busy{background:#8d4a42 !important;color:#fff !important;cursor:not-allowed}
+.x-table.is-busy small{display:block;font-size:9px;letter-spacing:.04em}
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+body.snow-off #snowCanvas{display:none}
+.ny-socks{position:fixed;inset:0;pointer-events:none;z-index:36}
+.sock{position:absolute;top:0;width:46px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25));transform-origin:top center;animation:sockSwing 3.6s ease-in-out infinite}
+.sock:nth-child(2){left:18%;animation-delay:-.6s}
+.sock:nth-child(3){right:16%;animation-delay:-1.3s}
+.sock:nth-child(4){right:4%;animation-delay:-2s}
+@keyframes sockSwing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
-  <div style="background:#1C1613;color:#FAF6F0;text-align:center;font-size:12px;padding:6px 10px">Демо-проект: название, адрес и цены примерные</div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="ny-socks" aria-hidden="true">
+    <svg class="sock" style="left:4%" viewBox="0 0 64 88"><path d="M18 4h22c4 0 6 3 6 7v34c0 6 4 10 10 12 6 3 8 8 6 13-3 8-12 14-24 14-16 0-26-10-26-24V18C12 8 14 4 18 4z" fill="#b4333a"/><path d="M18 4h22c4 0 6 3 6 7v8H12V11c0-4 2-7 6-7z" fill="#f4efe8"/><path d="M16 16h26" stroke="#c88a4b" stroke-width="2"/><text x="29" y="14" text-anchor="middle" font-size="7" fill="#8a3a22" font-family="Georgia">cherta</text></svg>
+    <svg class="sock" viewBox="0 0 64 88"><path d="M18 4h22c4 0 6 3 6 7v34c0 6 4 10 10 12 6 3 8 8 6 13-3 8-12 14-24 14-16 0-26-10-26-24V18C12 8 14 4 18 4z" fill="#1f6b4a"/><path d="M18 4h22c4 0 6 3 6 7v8H12V11c0-4 2-7 6-7z" fill="#f7f1ea"/><circle cx="24" cy="40" r="2" fill="#f4efe8"/><circle cx="34" cy="48" r="2" fill="#f4efe8"/><circle cx="28" cy="56" r="2" fill="#e5b883"/></svg>
+    <svg class="sock" viewBox="0 0 64 88"><path d="M18 4h22c4 0 6 3 6 7v34c0 6 4 10 10 12 6 3 8 8 6 13-3 8-12 14-24 14-16 0-26-10-26-24V18C12 8 14 4 18 4z" fill="#c88a4b"/><path d="M18 4h22c4 0 6 3 6 7v8H12V11c0-4 2-7 6-7z" fill="#fff"/><path d="M22 36h16M24 44h12M26 52h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="sock" viewBox="0 0 64 88"><path d="M18 4h22c4 0 6 3 6 7v34c0 6 4 10 10 12 6 3 8 8 6 13-3 8-12 14-24 14-16 0-26-10-26-24V18C12 8 14 4 18 4z" fill="#f4efe8"/><path d="M18 4h22c4 0 6 3 6 7v8H12V11c0-4 2-7 6-7z" fill="#b4333a"/><text x="29" y="14" text-anchor="middle" font-size="6" fill="#fff" font-family="Georgia">semera</text><path d="M24 40c4 4 10 4 14 0" stroke="#b4333a" fill="none" stroke-width="2"/></svg>
+  </div>
+  <div style="background:#1C1613;color:#FAF6F0;text-align:center;font-size:12px;padding:6px 10px">cherta_semera · Новосибирск, ул. Героев Революции, 31</div>
 
   <!-- Floating Left Edge Handle (Mobile + Desktop quick open) -->
   <button
@@ -211,7 +282,7 @@
             <i data-lucide="coffee" class="w-5 h-5"></i>
           </div>
           <div class="leading-tight">
-            <div class="font-serif-display font-bold text-base sm:text-lg tracking-wide text-[#1C1613]" data-i18n="brandName">КРОШКА &amp; ЗЕРНО</div>
+            <div class="brand-script text-[#1C1613]" data-i18n="brandName">cherta_semera</div>
             <div class="text-[10px] sm:text-xs text-[#6E5F56] uppercase tracking-wider" data-i18n="brandCity">Новосибирск • Кофейня</div>
           </div>
         </button>
@@ -222,6 +293,7 @@
         <button data-nav-view="menu" class="hover:text-[#C88A4B] transition-colors" data-i18n="navMenu">Меню</button>
         <button data-nav-view="delivery" class="hover:text-[#C88A4B] transition-colors" data-i18n="navDelivery">Доставка</button>
         <button data-nav-view="contacts" class="hover:text-[#C88A4B] transition-colors" data-i18n="navContacts">Контакты</button>
+        <button data-nav-view="find" class="hover:text-[#C88A4B] transition-colors" data-i18n="navFind">Как нас найти</button>
       </nav>
 
       <!-- Right: Language Switcher + Cart -->
@@ -231,6 +303,12 @@
           <button data-lang="ru" class="lang-btn px-2.5 py-1 rounded-lg transition-colors bg-[#1C1613] text-white">RU</button>
           <button data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg transition-colors text-[#4A3B32] hover:text-[#1C1613]">EN</button>
         </div>
+        <button id="themeToggle" type="button" class="w-10 h-10 rounded-xl bg-[#EFE7DC] text-[#1C1613] flex items-center justify-center hover:bg-[#C88A4B] hover:text-white transition-colors" aria-label="Светлая тема">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+        <button id="snowToggle" type="button" class="w-10 h-10 rounded-xl bg-[#EFE7DC] text-[#1C1613] flex items-center justify-center hover:bg-[#C88A4B] hover:text-white transition-colors" aria-label="Выключить снег" aria-pressed="true">
+          <i data-lucide="snowflake" class="w-4 h-4"></i>
+        </button>
 
         <!-- Cart Button -->
         <button
@@ -257,7 +335,7 @@
               <i data-lucide="coffee" class="w-5 h-5"></i>
             </div>
             <div>
-              <div class="font-serif-display font-bold text-base" data-i18n="brandName">КРОШКА &amp; ЗЕРНО</div>
+              <div class="brand-script text-white" data-i18n="brandName">cherta_semera</div>
               <div class="text-[11px] text-[#D7C6B3]" data-i18n="drawerSubtitle">Свежая обжарка &amp; выпечка</div>
             </div>
           </div>
@@ -305,7 +383,7 @@
       <div class="p-4 mt-4 border-t border-white/10 space-y-2 text-xs text-[#D7C6B3]">
         <div class="flex items-start gap-2">
           <i data-lucide="map-pin" class="w-4 h-4 text-[#C88A4B] shrink-0 mt-0.5"></i>
-          <span data-i18n="cafeAddress">г. Новосибирск, Красный проспект, д. 42, корп. 1</span>
+          <span data-i18n="cafeAddress">г. Новосибирск, ул. Героев Революции, 31</span>
         </div>
         <a href="tel:+79137228652" class="flex items-center gap-2 text-white font-semibold hover:text-[#C88A4B] transition-colors">
           <i data-lucide="phone-call" class="w-4 h-4 text-[#C88A4B]"></i>
@@ -400,9 +478,10 @@
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
             <span data-i18n="heroBadge">Авторские напитки и 3 фирменных круассана</span>
           </div>
+          <p class="text-sm text-[#E5B883]" data-i18n="heroAddress">ул. Героев Революции, 31 · Новосибирск</p>
           <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
-            <span data-i18n="heroTitle1">Кофе как искусство,</span><br />
-            <span class="italic text-[#E5B883]" data-i18n="heroTitle2">хруст каждое утро</span>
+            <span data-i18n="heroTitle1">Кофе в Новосибирске</span><br />
+            <span class="italic text-[#E5B883]" data-i18n="heroTitle2">cherta_semera</span>
           </h1>
           <p class="text-sm sm:text-base text-[#D7C6B3] max-w-xl leading-relaxed" data-i18n="heroSubtitle">
             Обжариваем зерно малыми партиями, взбиваем шелковистый раф с сибирской карамелью и печём слоёные круассаны на фермерском масле. Быстрая доставка по Новосибирску.
@@ -429,8 +508,38 @@
           </div>
         </div>
 
-        <!-- Interactive 3D café still life -->
-        <div class="relative flex flex-col items-center">
+        <div class="relative">
+          <div class="hs" id="heroSlider">
+            <div class="hs-frame" id="hsFrame">
+              <div class="hs-word" id="hsWord">КАРАМЕЛЬ</div>
+              <img id="hsImg" class="hs-photo" alt="" src="1.jpg" />
+              <span class="hs-chip" id="hsCount">12 позиций</span>
+              <span class="hs-from" id="hsFrom">от 220 ₽</span>
+              <div class="hs-caption" id="hsCaption"></div>
+              <button type="button" class="hs-arrow hs-prev" id="hsPrev" aria-label="Предыдущее фото">‹</button>
+              <button type="button" class="hs-arrow hs-next" id="hsNext" aria-label="Следующее фото">›</button>
+            </div>
+            <article class="hs-card">
+              <div class="hs-top"><span id="hsBadge"></span><span id="hsSize"></span></div>
+              <h3 id="hsTitle"></h3>
+              <p id="hsDesc" style="font-size:.85rem;line-height:1.45;color:#5c4d43"></p>
+              <div class="hs-row">
+                <div class="hs-price" id="hsPrice"></div>
+                <button type="button" id="hsAdd" class="px-4 py-2.5 rounded-xl bg-[#C88A4B] hover:bg-[#B0763B] text-white text-sm font-semibold">В корзину</button>
+              </div>
+            </article>
+            <div class="hs-dots" id="hsDots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-3d" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+      <div class="mb-4">
+        <span class="text-xs uppercase tracking-[0.2em] text-[#C88A4B] font-semibold" data-i18n="sceneEyebrow">Живая сцена</span>
+        <h2 class="font-serif-display text-3xl font-bold text-[#1C1613]" data-i18n="sceneTitle">Стол cherta_semera</h2>
+      </div>
+      <div class="relative">
           <div id="heroStage" class="hero-stage w-full h-[420px] sm:h-[560px] rounded-3xl border border-[#C88A4B]/30 shadow-2xl overflow-hidden relative">
             <canvas id="hero3dCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
             <div class="hero-ui top-3 left-3 right-3 flex justify-start pointer-events-none">
@@ -457,7 +566,6 @@
             </div>
           </div>
         </div>
-      </div>
     </section>
 
     <!-- FEATURED SPOTLIGHT: DRINKS & 3 CROISSANTS -->
@@ -521,12 +629,27 @@
           </div>
         </div>
         <p class="text-xs text-[#6E5F56]" data-i18n="deliveryNote">
-          Самовывоз доступен с адреса Красный проспект, д. 42, корп. 1 со скидкой 5%.
+          Самовывоз доступен с адреса ул. Героев Революции, 31 со скидкой 5%.
         </p>
       </div>
 
       
       
+    </section>
+
+    <section id="view-find" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+      <div class="bg-white rounded-3xl border border-[#E7DCCE] p-6 sm:p-8 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-[#C88A4B] font-semibold" data-i18n="findEyebrow">Яндекс.Карты</span>
+          <h2 class="font-serif-display text-3xl font-bold text-[#1C1613]" data-i18n="findTitle">Как нас найти</h2>
+          <p class="text-sm text-[#6E5F56] mt-1" data-i18n="cafeAddress">г. Новосибирск, ул. Героев Революции, 31</p>
+        </div>
+        <div class="find-map">
+          <iframe title="cherta_semera на Яндекс.Картах" src="https://yandex.ru/map-widget/v1/?ll=83.083975%2C54.975698&amp;z=16&amp;pt=83.083975,54.975698,pm2rdm&amp;l=map"></iframe>
+          <a class="map-hit" href="https://yandex.ru/maps/?ll=83.083975,54.975698&amp;z=16&amp;pt=83.083975,54.975698,pm2rdm&amp;rtext=~54.975698,83.083975&amp;rtt=auto" target="_blank" rel="noopener" data-i18n-aria="routeOpen" aria-label="Открыть маршрут в Яндекс.Картах"></a>
+        </div>
+        <a class="x-btn inline-flex" href="https://yandex.ru/maps/?ll=83.083975,54.975698&amp;z=16&amp;pt=83.083975,54.975698,pm2rdm&amp;rtext=~54.975698,83.083975&amp;rtt=auto" target="_blank" rel="noopener" data-i18n="routeOpen">Построить маршрут в Яндекс.Картах</a>
+      </div>
     </section>
 
     <!-- CONTACTS SECTION -->
@@ -536,7 +659,7 @@
           <div class="bg-white rounded-3xl p-6 border border-[#E7DCCE] space-y-2">
             <i data-lucide="map-pin" class="w-6 h-6 text-[#C88A4B]"></i>
             <div class="font-semibold text-[#1C1613]" data-i18n="contactAddrTitle">Адрес в Новосибирске</div>
-            <p class="text-sm text-[#6E5F56]" data-i18n="cafeAddress">г. Новосибирск, Красный проспект, д. 42, корп. 1</p>
+            <p class="text-sm text-[#6E5F56]" data-i18n="cafeAddress">г. Новосибирск, ул. Героев Революции, 31</p>
             <p class="text-xs text-[#9C8B7E]" data-i18n="contactDemoNote">(демо-адрес для примера)</p>
           </div>
 
@@ -570,7 +693,7 @@
       <div class="x-row"><b id="bPrice"></b><button type="button" class="x-btn" id="bAdd">В корзину</button></div>
     </section>
     <section class="x" id="table"><h2>Бронирование столика</h2>
-      <p>Выберите стол на схеме. Администратор перезвонит и подтвердит, свободен ли он.</p>
+      <p>Выберите свободный стол. Красные столы на это время уже заняты другими гостями — их выбрать нельзя.</p>
       <div class="x-hall" id="hall"><span class="x-mark" style="left:2%;top:2%">Окна</span><span class="x-mark" style="right:2%;bottom:2%">Вход</span><span class="x-mark" style="left:2%;bottom:2%">Бар</span></div>
       <form id="tableForm" class="x-grid" novalidate>
         <label>Дата<input type="date" id="tDate"></label><label>Время<select id="tTime"></select></label>
@@ -584,7 +707,7 @@
   <!-- FOOTER -->
   <footer class="bg-[#1C1613] text-[#D7C6B3] py-8 px-4">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div>© 2026 <span data-i18n="brandName">КРОШКА &amp; ЗЕРНО</span> — <span data-i18n="footerCity">Новосибирск</span></div>
+      <div>© 2026 <span data-i18n="brandName">cherta_semera</span> — <span data-i18n="footerCity">Новосибирск</span></div>
       <div class="flex items-center gap-4">
         <button id="openCookieSettingsFooter" class="hover:text-[#E5B883] underline transition-colors" data-i18n="cookieManage">Настройки cookies</button>
         <a href="tel:+79137228652" class="hover:text-[#E5B883] transition-colors">+7 913 722-86-52</a>
@@ -616,8 +739,11 @@
         <div id="chkAddressGroup">
           <label class="block text-xs font-medium text-[#5A4B42] mb-1" data-i18n="labelAddress">Адрес доставки в Новосибирске</label>
           <input id="chkAddress" type="text" placeholder="ул. Ленина, д. 12, кв. 45" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD2C0] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#C88A4B]" />
-          <button type="button" class="x-btn x-light" id="mapBtn">Выбрать на карте</button>
-          <div id="map" hidden></div>
+          <button type="button" class="x-btn x-light" id="mapBtn">Маршрут до кафе</button>
+          <div id="map" class="find-map" style="height:12rem">
+            <iframe title="Кафе на Яндекс.Карте" src="https://yandex.ru/map-widget/v1/?ll=83.083975%2C54.975698&amp;z=16&amp;pt=83.083975,54.975698,pm2rdm&amp;l=map"></iframe>
+            <a class="map-hit" href="https://yandex.ru/maps/?ll=83.083975,54.975698&amp;z=16&amp;pt=83.083975,54.975698,pm2rdm&amp;rtext=~54.975698,83.083975&amp;rtt=auto" target="_blank" rel="noopener" aria-label="Открыть маршрут в Яндекс.Картах"></a>
+          </div>
         </div>
 
         <p class="text-xs text-[#6E5F56]">Оплата при получении: наличными или картой.</p>
@@ -691,8 +817,15 @@
       ru: {
         navHandle: 'Меню',
         btnMenu: 'Вкладки',
-        brandName: 'КРОШКА & ЗЕРНО',
+        brandName: 'cherta_semera',
         brandCity: 'Новосибирск • Кофейня',
+        navFind: 'Как нас найти',
+        heroAddress: 'ул. Героев Революции, 31 · Новосибирск',
+        sceneEyebrow: 'Живая сцена',
+        sceneTitle: 'Стол cherta_semera',
+        findEyebrow: 'Яндекс.Карты',
+        findTitle: 'Как нас найти',
+        routeOpen: 'Построить маршрут в Яндекс.Картах',
         navMenu: 'Меню',
         navBonus: 'Бонус −20%',
         navDelivery: 'Доставка',
@@ -709,7 +842,7 @@
         tabDelivery: 'Доставка по Новосибирску',
         tabContacts: 'Контакты и адрес',
         labelLanguage: 'Выбор языка',
-        cafeAddress: 'г. Новосибирск, Красный проспект, д. 42, корп. 1',
+        cafeAddress: 'г. Новосибирск, ул. Героев Революции, 31',
         demoPhoneHint: '(вымышл.)',
         cafeHours: 'Ежедневно: 08:00 — 22:00',
         cartTitle: 'Ваш заказ',
@@ -723,8 +856,8 @@
         labelTotal: 'Итого',
         btnCheckout: 'Оформить и оплатить',
         heroBadge: 'Авторские напитки и 3 фирменных круассана',
-        heroTitle1: 'Кофе как искусство,',
-        heroTitle2: 'хруст каждое утро',
+        heroTitle1: 'Кофе в Новосибирске',
+        heroTitle2: 'cherta_semera',
         heroSubtitle: 'Обжариваем зерно малыми партиями, взбиваем шелковистый раф с сибирской карамелью и печём слоёные круассаны на фермерском масле. Быстрая доставка по Новосибирску.',
         btnGoMenu: 'Смотреть меню',
         btnFirstBonus: '−20% на 1-й заказ',
@@ -767,7 +900,7 @@
         zoneNorthTime: '35–45 минут',
         zoneLeft: 'Ленинский / Кировский',
         zoneLeftTime: '40–55 минут',
-        deliveryNote: 'Самовывоз доступен с адреса Красный проспект, д. 42, корп. 1 со скидкой 5%.',
+        deliveryNote: 'Самовывоз доступен с адреса ул. Героев Революции, 31 со скидкой 5%.',
         authTitle: 'Регистрация и бонусная карта',
         authSubtitle: 'Быстрая регистрация для сохранения заказов и контактов',
         labelName: 'Имя',
@@ -810,8 +943,15 @@
       en: {
         navHandle: 'Menu',
         btnMenu: 'Tabs',
-        brandName: 'CRUMB & BEAN',
+        brandName: 'cherta_semera',
         brandCity: 'Novosibirsk • Bakery Café',
+        navFind: 'Find us',
+        heroAddress: '31 Geroev Revolyutsii St · Novosibirsk',
+        sceneEyebrow: 'Live scene',
+        sceneTitle: 'The cherta_semera table',
+        findEyebrow: 'Yandex Maps',
+        findTitle: 'Find us',
+        routeOpen: 'Build a route in Yandex Maps',
         navMenu: 'Menu',
         navBonus: '−20% Bonus',
         navDelivery: 'Delivery',
@@ -828,7 +968,7 @@
         tabDelivery: 'Novosibirsk Delivery',
         tabContacts: 'Contacts & Address',
         labelLanguage: 'Language',
-        cafeAddress: '42 Krasny Prospekt, Bldg 1, Novosibirsk',
+        cafeAddress: '31 Geroev Revolyutsii Street, Novosibirsk',
         demoPhoneHint: '(fictional)',
         cafeHours: 'Daily: 08:00 — 22:00',
         cartTitle: 'Your Order',
@@ -842,8 +982,8 @@
         labelTotal: 'Total',
         btnCheckout: 'Checkout & Pay',
         heroBadge: 'Signature drinks & 3 artisan croissants',
-        heroTitle1: 'Coffee as an art,',
-        heroTitle2: 'flaky bliss daily',
+        heroTitle1: 'Coffee in Novosibirsk',
+        heroTitle2: 'cherta_semera',
         heroSubtitle: 'We roast specialty beans in small batches, whisk silky Siberian caramel raf, and bake buttery croissants fresh. Fast delivery across Novosibirsk.',
         btnGoMenu: 'Explore menu',
         btnFirstBonus: '−20% 1st Order',
@@ -886,7 +1026,7 @@
         zoneNorthTime: '35–45 mins',
         zoneLeft: 'Leninsky / Kirovsky',
         zoneLeftTime: '40–55 mins',
-        deliveryNote: 'Pickup available at 42 Krasny Prospekt, Bldg 1 with 5% off.',
+        deliveryNote: 'Pickup at 31 Geroev Revolyutsii Street with 5% off.',
         authTitle: 'Register & Loyalty Card',
         authSubtitle: 'Quick sign-up to save your orders and contacts',
         labelName: 'Name',
@@ -1125,12 +1265,17 @@
       deliveryMode: 'delivery', // 'delivery' | 'pickup'
       payMethod: 'cash',
       user: null,
-      cookieConsent: null
+      cookieConsent: null,
+      theme: 'dark',
+      snow: true
     };
 
     try {
       const savedLang = localStorage.getItem('cafe_lang');
       if (savedLang === 'ru' || savedLang === 'en') state.lang = savedLang;
+      const savedTheme = localStorage.getItem('cafe_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') state.theme = savedTheme;
+      if (localStorage.getItem('cafe_snow') === '0') state.snow = false;
       const savedUser = localStorage.getItem('cafe_user');
       const savedCart = localStorage.getItem('cafe_cart');
       if (savedCart) state.cart = JSON.parse(savedCart);
@@ -1181,8 +1326,118 @@
       });
       renderMenu();
       renderCart();
-      
+      if (typeof renderSlide === 'function') renderSlide();
       if (window.lucide) lucide.createIcons();
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      try { localStorage.setItem('cafe_theme', state.theme); } catch (e) {}
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        const toLight = state.theme === 'dark';
+        btn.setAttribute('aria-label', toLight ? 'Светлая тема' : 'Тёмная тема');
+        btn.innerHTML = '<i data-lucide="' + (toLight ? 'sun' : 'moon') + '" class="w-4 h-4"></i>';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function applySnow(on) {
+      state.snow = !!on;
+      document.body.classList.toggle('snow-off', !state.snow);
+      try { localStorage.setItem('cafe_snow', state.snow ? '1' : '0'); } catch (e) {}
+      const btn = document.getElementById('snowToggle');
+      if (btn) {
+        btn.setAttribute('aria-pressed', state.snow ? 'true' : 'false');
+        btn.setAttribute('aria-label', state.snow ? 'Выключить снег' : 'Включить снег');
+      }
+    }
+
+    const SLIDE_WORD = {
+      'raf-caramel': 'КАРАМЕЛЬ', cappuccino: 'КЛАССИКА', 'iced-matcha': 'МАТЧА',
+      'espresso-tonic': 'ТОНИК', 'hot-chocolate': 'КАКАО', 'sea-buckthorn-tea': 'ОБЛЕПИХА',
+      'croissant-classic': 'СЛОЁНОЕ', 'croissant-almond': 'МИНДАЛЬ', 'croissant-pistachio': 'ФИСТАШКА',
+      'macarons-box': 'МАКАРОН', 'san-sebastian': 'ЧИЗКЕЙК', napoleon: 'НАПОЛЕОН'
+    };
+    let slide = 0;
+    let slideTimer = 0;
+    function renderSlide() {
+      const item = MENU_ITEMS[slide];
+      if (!item) return;
+      const opt = item.options[state.selectedOptions[item.id] || 0] || item.options[0];
+      const img = document.getElementById('hsImg');
+      img.src = item.img;
+      img.alt = item.title[state.lang];
+      document.getElementById('hsWord').textContent = SLIDE_WORD[item.id] || 'CHERTA';
+      document.getElementById('hsCaption').textContent = item.title[state.lang];
+      document.getElementById('hsCount').textContent = (state.lang === 'ru' ? '12 позиций' : '12 items');
+      document.getElementById('hsFrom').textContent = (state.lang === 'ru' ? 'от ' : 'from ') + item.price + ' ₽';
+      document.getElementById('hsBadge').textContent = item.badge[state.lang];
+      document.getElementById('hsSize').textContent = opt.label;
+      document.getElementById('hsTitle').textContent = item.title[state.lang];
+      document.getElementById('hsDesc').textContent = item.desc[state.lang];
+      document.getElementById('hsPrice').textContent = (item.price + opt.delta) + ' ₽';
+      document.getElementById('hsDots').innerHTML = MENU_ITEMS.map((_, i) =>
+        '<button type="button" data-slide="' + i + '" class="' + (i === slide ? 'is-on' : '') + '" aria-label="' + (i + 1) + '"></button>'
+      ).join('');
+    }
+    function moveSlide(step) {
+      slide = (slide + step + MENU_ITEMS.length) % MENU_ITEMS.length;
+      renderSlide();
+    }
+    function bootSlider() {
+      const frame = document.getElementById('hsFrame');
+      document.getElementById('hsPrev').addEventListener('click', () => moveSlide(-1));
+      document.getElementById('hsNext').addEventListener('click', () => moveSlide(1));
+      document.getElementById('hsAdd').addEventListener('click', () => addToCart(MENU_ITEMS[slide].id));
+      document.getElementById('hsDots').addEventListener('click', e => {
+        const b = e.target.closest('[data-slide]');
+        if (!b) return;
+        slide = Number(b.getAttribute('data-slide'));
+        renderSlide();
+      });
+      let startX = 0;
+      frame.addEventListener('pointerdown', e => { startX = e.clientX; });
+      frame.addEventListener('pointerup', e => {
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 40) moveSlide(dx < 0 ? 1 : -1);
+      });
+      const kick = () => { clearInterval(slideTimer); slideTimer = setInterval(() => moveSlide(1), 4500); };
+      frame.addEventListener('pointerenter', () => clearInterval(slideTimer));
+      frame.addEventListener('pointerleave', kick);
+      kick();
+      renderSlide();
+    }
+
+    function bootSnow() {
+      const canvas = document.getElementById('snowCanvas');
+      const ctx = canvas.getContext('2d');
+      const flakes = Array.from({ length: 90 }, () => ({
+        x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.4,
+        s: 0.35 + Math.random() * 1.1, w: Math.random() * 6
+      }));
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      function draw() {
+        requestAnimationFrame(draw);
+        if (document.body.classList.contains('snow-off')) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        flakes.forEach(f => {
+          f.y += f.s / 260;
+          f.x += Math.sin(f.y * 8 + f.w) * 0.0008;
+          if (f.y > 1) { f.y = -0.02; f.x = Math.random(); }
+          ctx.beginPath();
+          ctx.arc(f.x * canvas.width, f.y * canvas.height, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      draw();
     }
 
     // ===================== MENU RENDER & 3D TILT =====================
@@ -1458,6 +1713,8 @@
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
     });
+    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
+    document.getElementById('snowToggle').addEventListener('click', () => applySnow(!state.snow));
 
     // Category filter tabs
     document.querySelectorAll('.cat-tab').forEach(tab => {
@@ -1899,82 +2156,95 @@
         addCustom('b_' + $('bDrink').value + option.replace(/[^а-яё0-9]/gi, ''), $('bDrink').value + ' на заказ', option, total(), foodArt('cappuccino'));
       });
 
-      // Бронь столика
+      const YANDEX_ROUTE = 'https://yandex.ru/maps/?ll=83.083975,54.975698&z=16&pt=83.083975,54.975698,pm2rdm&rtext=~54.975698,83.083975&rtt=auto';
+      $('mapBtn').addEventListener('click', () => window.open(YANDEX_ROUTE, '_blank', 'noopener'));
+
+      // Бронь столика. Занятые слоты общие: worker хранит их для всех посетителей.
       let table = null;
+      const busy = new Set();
+      const localKey = 'cherta_tables_v1';
+      const slotKey = (date, time, n) => date + '|' + time + '|' + n;
+      const readLocal = () => { try { return JSON.parse(localStorage.getItem(localKey) || '[]'); } catch (e) { return []; } };
+      const writeLocal = () => { try { localStorage.setItem(localKey, JSON.stringify([...busy].slice(-300))); } catch (e) {} };
+      readLocal().forEach(k => busy.add(k));
       [[1, 2, 12, 16], [2, 2, 36, 16], [3, 2, 60, 16], [4, 4, 80, 30], [5, 4, 14, 48], [6, 4, 40, 50], [7, 6, 62, 60], [8, 2, 36, 76]].forEach(([n, seats, x, y]) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'x-table'; b.style.left = x + '%'; b.style.top = y + '%';
-        b.innerHTML = '№' + n + '<br>' + seats + ' м.';
-        b.setAttribute('aria-pressed', 'false');
+        b.type = 'button'; b.className = 'x-table'; b.dataset.n = String(n); b.dataset.seats = String(seats);
+        b.style.left = x + '%'; b.style.top = y + '%';
+        b.innerHTML = '№' + n + '<br>' + seats + ' м.<small></small>';
         b.addEventListener('click', () => {
+          if (b.disabled) return;
           table = { n, seats };
-          document.querySelectorAll('.x-table').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+          paintTables();
         });
         $('hall').appendChild(b);
       });
+      function paintTables() {
+        const date = $('tDate').value, time = $('tTime').value;
+        document.querySelectorAll('.x-table').forEach(b => {
+          const n = Number(b.dataset.n);
+          const taken = !!(date && time && busy.has(slotKey(date, time, n)));
+          b.disabled = taken;
+          b.classList.toggle('is-busy', taken);
+          b.querySelector('small').textContent = taken ? 'занят' : '';
+          b.setAttribute('aria-pressed', String(!taken && table && table.n === n));
+          if (taken && table && table.n === n) table = null;
+        });
+      }
+      async function syncTables() {
+        try {
+          const r = await fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'list-tables' }) });
+          const data = await r.json();
+          if (Array.isArray(data.slots)) data.slots.forEach(k => busy.add(k));
+          writeLocal();
+          paintTables();
+        } catch (e) {}
+      }
       const now = new Date();
       $('tDate').min = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+      $('tDate').value = $('tDate').min;
       for (let h = 8; h <= 21; h++) $('tTime').add(new Option(pad(h) + ':00'));
+      $('tDate').addEventListener('change', paintTables);
+      $('tTime').addEventListener('change', paintTables);
+      syncTables();
+      setInterval(syncTables, 12000);
       $('tableForm').addEventListener('submit', async e => {
         e.preventDefault();
         const name = $('tName').value.trim(), phone = $('tPhone').value.trim(), date = $('tDate').value, time = $('tTime').value;
+        const key = slotKey(date, time, table && table.n);
         if (!table || !date || date < $('tDate').min || name.length < 2 || phone.replace(/\D/g, '').length < 10) {
-          return showToast('Выберите стол и дату, укажите имя и телефон', 'error');
+          return showToast('Выберите свободный стол и дату, укажите имя и телефон', 'error');
         }
+        if (busy.has(key)) return showToast('Этот стол уже занят на выбранное время', 'error');
         if (new Date(date + 'T' + time) < new Date()) return showToast('Это время уже прошло', 'error');
         const send = e.target.querySelector('button[type=submit]');
         send.disabled = true;
         try {
           const r = await fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, phone, service: 'Бронь стола №' + table.n + ' (' + table.seats + ' места)', date, time }) });
-          if (!r.ok) throw new Error();
-          showToast('Заявка на бронь отправлена, мы перезвоним', 'success');
+            body: JSON.stringify({ action: 'book-table', name, phone, service: 'Бронь стола №' + table.n + ' (' + table.seats + ' места)', date, time, table: table.n }) });
+          const raw = await r.text();
+          if (r.status === 409) { syncTables(); throw new Error('taken'); }
+          if (!r.ok) throw new Error(raw);
+          try {
+            const data = JSON.parse(raw);
+            if (Array.isArray(data.slots)) data.slots.forEach(k => busy.add(k));
+            if (data.taken) throw new Error('taken');
+          } catch (parseErr) {
+            if (parseErr && parseErr.message === 'taken') throw parseErr;
+          }
+          busy.add(key);
+          writeLocal();
+          paintTables();
+          showToast('Стол №' + table.n + ' забронирован и закрыт для других гостей', 'success');
+          table = null;
           e.target.reset();
+          $('tDate').value = $('tDate').min;
+          paintTables();
         } catch (err) {
-          showToast('Не удалось отправить. Позвоните: +7 913 722-86-52', 'error');
+          if (err && err.message === 'taken') showToast('Этот стол только что заняли. Выберите другой', 'error');
+          else showToast('Не удалось отправить. Позвоните: +7 913 722-86-52', 'error');
+          syncTables();
         } finally { send.disabled = false; }
-      });
-
-      // Карта: OpenStreetMap, адрес по точке через Nominatim
-      let map, marker, last = 0;
-      $('mapBtn').addEventListener('click', () => {
-        if (!window.L) return showToast('Карта не загрузилась, введите адрес вручную', 'error');
-        $('map').hidden = false;
-        if (!map) {
-          map = L.map('map', { maxBounds: [[54.75, 82.65], [55.25, 83.25]], minZoom: 10 }).setView([55.0302, 82.9204], 12);
-          // источники карты: если один не грузится, пробуем следующий
-          const sources = [
-            ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '© OpenStreetMap'],
-            ['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', '© OpenStreetMap © CARTO']
-          ];
-          const useSource = n => {
-            let ok = 0, fail = 0;
-            const layer = L.tileLayer(sources[n][0], { attribution: sources[n][1], referrerPolicy: 'strict-origin-when-cross-origin' });
-            layer.on('tileload', () => ok++);
-            layer.on('tileerror', () => {
-              if (++fail !== 4 || ok) return;
-              map.removeLayer(layer);
-              if (sources[n + 1]) useSource(n + 1);
-              else showToast('Карта не загружается. Введите адрес вручную или отключите VPN', 'error');
-            });
-            layer.addTo(map);
-          };
-          useSource(0);
-          map.on('click', async ev => {
-            if (Date.now() - last < 1100) return;
-            last = Date.now();
-            const { lat, lng } = ev.latlng;
-            marker = marker ? marker.setLatLng(ev.latlng) : L.circleMarker(ev.latlng, { radius: 9, color: '#1C1613', fillColor: '#C88A4B', fillOpacity: 1 }).addTo(map);
-            try {
-              const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=ru&lat=' + lat + '&lon=' + lng);
-              const a = (await r.json()).address || {};
-              const text = [a.road, a.house_number].filter(Boolean).join(', ');
-              $('chkAddress').value = text || (lat.toFixed(5) + ', ' + lng.toFixed(5));
-              showToast(a.house_number ? 'Проверьте адрес и добавьте квартиру' : 'Дом не определён, допишите адрес', 'success');
-            } catch (err) { showToast('Не удалось определить адрес, введите вручную', 'error'); }
-          });
-        }
-        [50, 400].forEach(t => setTimeout(() => map.invalidateSize(), t));
       });
     })();
 
@@ -2262,6 +2532,41 @@
         return tex;
       }
 
+      function makeBrandDecal() {
+        if (!makeBrandDecal.geo) {
+          const c = document.createElement('canvas');
+          c.width = 1024; c.height = 256;
+          const ctx = c.getContext('2d');
+          ctx.clearRect(0, 0, 1024, 256);
+          ctx.fillStyle = '#6a3418';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          let size = 104;
+          const label = 'cherta_semera';
+          do {
+            ctx.font = '400 ' + size + 'px "Great Vibes", cursive';
+            size -= 4;
+          } while (ctx.measureText(label).width > 900 && size > 42);
+          ctx.fillText(label, 512, 132);
+          ctx.strokeStyle = 'rgba(106,52,24,0.55)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(250, 188);
+          ctx.quadraticCurveTo(512, 210, 774, 188);
+          ctx.stroke();
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          makeBrandDecal.geo = new THREE.CylinderGeometry(0.935, 0.9, 0.24, 80, 1, true, -1.05, 2.1);
+          makeBrandDecal.mat = new THREE.MeshBasicMaterial({
+            map: tex, transparent: true, depthWrite: false, side: THREE.FrontSide,
+            polygonOffset: true, polygonOffsetFactor: -2
+          });
+        }
+        const mesh = new THREE.Mesh(makeBrandDecal.geo, makeBrandDecal.mat);
+        mesh.position.y = 0.84;
+        return mesh;
+      }
+
       const porcelain = new THREE.MeshPhysicalMaterial({
         map: ceramicMap,
         bumpMap: ceramicBump,
@@ -2411,6 +2716,7 @@
         ), 40, 0.072, 16, false), cupMat);
         handle.castShadow = true;
         root.add(handle);
+        root.add(makeBrandDecal());
         const drinkMat = opts.coffeeMat || new THREE.MeshPhysicalMaterial({
           map: makeLatteTexture(opts.drink || 'espresso'),
           roughness: opts.drink === 'espresso' ? 0.42 : 0.3,
@@ -2774,8 +3080,18 @@
     }
 
     // ===================== INIT =====================
+    applyTheme(state.theme);
+    applySnow(state.snow);
     applyLanguage(state.lang);
-    try { initHero3D(); } catch (err) { console.error(err); }
+    bootSlider();
+    bootSnow();
+    const start3d = () => {
+      if (start3d.done) return;
+      start3d.done = true;
+      try { initHero3D(); } catch (err) { console.error(err); }
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start3d);
+    setTimeout(start3d, 1600);
     if (window.lucide) lucide.createIcons();
   </script>
 </body>
